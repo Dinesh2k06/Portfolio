@@ -115,6 +115,49 @@ export function resolveAetherIntent(rawQuery: string): AssistantResponse {
     };
   }
 
+  // New Phase 5 navigation intents
+  if (hasAny(q, ["operator profile", "open profile", "show profile", "about section"])) {
+    return {
+      answer:
+        "Scrolling to Operator Profile: Dinesh S, AI/ML & Full Stack Developer pursuing B.Tech AI & DS at SNS College of Technology (8.34 CGPA).",
+      actionId: "open-profile",
+      followUps: ["Show Engineering Journey", "Open Live Telemetry"],
+    };
+  }
+
+  if (hasAny(q, ["engineering journey", "show journey", "open journey", "timeline", "milestones"])) {
+    return {
+      answer:
+        "Opening the Engineering Journey timeline covering Dinesh's B.Tech AI & DS degree, confirmed Ravenan Technologies internship, project prototypes, and current GenAI/RAG study.",
+      actionId: "show-journey",
+      followUps: ["Open Live Telemetry", "What is his CGPA?"],
+    };
+  }
+
+  if (hasAny(q, ["live telemetry", "open telemetry", "stats", "statistics", "activity"])) {
+    return {
+      answer: "Scrolling to Live Telemetry for verified GitHub and LeetCode statistics.",
+      actionId: "open-telemetry",
+      followUps: ["Open Terminal", "Open GitHub"],
+    };
+  }
+
+  if (hasAny(q, ["open terminal", "show terminal", "cli", "command terminal"])) {
+    return {
+      answer: "Scrolling to the AETHER simulated command terminal.",
+      actionId: "open-terminal",
+      followUps: ["Open Contact", "Open Projects"],
+    };
+  }
+
+  if (hasAny(q, ["open contact", "show contact", "communication", "reach out"])) {
+    return {
+      answer: "Scrolling to the Communication Interface with verified LinkedIn, GitHub, and LeetCode links.",
+      actionId: "open-contact",
+      followUps: ["Open GitHub", "Activate Recruiter Mode"],
+    };
+  }
+
   // Intelligence Network / AI Lab
   if (hasAny(q, ["intelligence network", "intelligence lab", "open intelligence", "ai lab", "ecosystem"])) {
     return {

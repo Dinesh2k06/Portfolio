@@ -7,6 +7,11 @@ export type AetherActionId =
   | "show-sign-language"
   | "launch-bus-sim"
   | "open-intelligence"
+  | "open-profile"
+  | "show-journey"
+  | "open-telemetry"
+  | "open-terminal"
+  | "open-contact"
   | "activate-recruiter"
   | "activate-superior"
   | "activate-classic"
@@ -61,6 +66,31 @@ export const ALLOWLISTED_ACTIONS: Record<AetherActionId, AetherActionDescriptor>
     id: "open-intelligence",
     label: "Open Intelligence Network",
     description: "Scroll to the Technology Core, AI Lab, and Ecosystem Explorer.",
+  },
+  "open-profile": {
+    id: "open-profile",
+    label: "Open Operator Profile",
+    description: "Scroll to Dinesh's Operator Profile, education, and objectives.",
+  },
+  "show-journey": {
+    id: "show-journey",
+    label: "Show Engineering Journey",
+    description: "Scroll to the interactive Engineering Journey timeline.",
+  },
+  "open-telemetry": {
+    id: "open-telemetry",
+    label: "Open Live Telemetry",
+    description: "Scroll to live GitHub and LeetCode telemetry.",
+  },
+  "open-terminal": {
+    id: "open-terminal",
+    label: "Open Terminal",
+    description: "Scroll to the AETHER simulated command terminal.",
+  },
+  "open-contact": {
+    id: "open-contact",
+    label: "Open Contact",
+    description: "Scroll to verified public communication links.",
   },
   "activate-recruiter": {
     id: "activate-recruiter",

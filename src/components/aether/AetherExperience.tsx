@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAetherTheme } from "@/hooks/useAetherTheme";
@@ -11,9 +12,15 @@ import InitializationSequence from "./InitializationSequence";
 import AetherNavigation from "./AetherNavigation";
 import AetherHero from "./AetherHero";
 import EngineeringArchives from "./EngineeringArchives";
-import IntelligenceNetwork from "./IntelligenceNetwork";
 import AetherAssistant from "./AetherAssistant";
 import styles from "@/app/design-preview/preview.module.css";
+
+const IntelligenceNetwork = dynamic(() => import("./IntelligenceNetwork"));
+const OperatorProfile = dynamic(() => import("./OperatorProfile"));
+const AetherJourney = dynamic(() => import("./AetherJourney"));
+const LiveTelemetry = dynamic(() => import("./LiveTelemetry"));
+const AetherTerminal = dynamic(() => import("./AetherTerminal"));
+const CommunicationInterface = dynamic(() => import("./CommunicationInterface"));
 
 const INIT_SESSION_KEY = "aether-init-seen";
 
@@ -88,6 +95,21 @@ export default function AetherExperience() {
         case "launch-bus-sim":
           scrollToId("aether-intelligence");
           break;
+        case "open-profile":
+          scrollToId("aether-about");
+          break;
+        case "show-journey":
+          scrollToId("aether-journey");
+          break;
+        case "open-telemetry":
+          scrollToId("aether-telemetry");
+          break;
+        case "open-terminal":
+          scrollToId("aether-terminal");
+          break;
+        case "open-contact":
+          scrollToId("aether-contact");
+          break;
         case "activate-superior":
           handleArmorChange("superior");
           break;
@@ -135,6 +157,17 @@ export default function AetherExperience() {
           onSelectProject={setSelectedProjectId}
         />
         <IntelligenceNetwork />
+        <OperatorProfile />
+        <AetherJourney />
+        <LiveTelemetry />
+        <AetherTerminal
+          armorMode={armorMode}
+          onToggleArmor={() =>
+            handleArmorChange(armorMode === "superior" ? "classic" : "superior")
+          }
+          onExecuteAction={executeAction}
+        />
+        <CommunicationInterface />
       </main>
 
       <AetherAssistant

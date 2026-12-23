@@ -17,7 +17,7 @@ export const AETHER_CONFIG = {
     { label: "Home", href: "#aether-home" },
     { label: "Projects", href: "#aether-projects" },
     { label: "Intelligence", href: "#aether-intelligence" },
-    { label: "About", href: "/#about" },
-    { label: "Contact", href: "/#contact" },
+    { label: "About", href: "#aether-about" },
+    { label: "Contact", href: "#aether-contact" },
   ],
 } as const;
