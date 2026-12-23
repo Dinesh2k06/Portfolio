@@ -15,7 +15,7 @@ export const AETHER_CONFIG = {
   links: PROFILE.links,
   navItems: [
     { label: "Home", href: "#aether-home" },
-    { label: "Projects", href: "/#projects" },
+    { label: "Projects", href: "#aether-projects" },
     { label: "Intelligence", href: "/#playground" },
     { label: "About", href: "/#about" },
     { label: "Contact", href: "/#contact" },

@@ -2,7 +2,6 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowUpRight, Briefcase } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
@@ -115,9 +114,9 @@ export default function AetherHero({
           <p>{AETHER_CONFIG.statement}</p>
           <div className={styles.aetherCtas}>
             <MagneticButton>
-              <Link href="/#projects" className={styles.aetherBtnPrimary}>
+              <a href="#aether-projects" className={styles.aetherBtnPrimary}>
                 Explore Projects <ArrowUpRight size={17} />
-              </Link>
+              </a>
             </MagneticButton>
             <MagneticButton strength={0.18}>
               <button
