@@ -1260,3 +1260,461 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Phase 2.1 Concept Artwork Stage */
+.stageModeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.conceptStageFrame {
+  position: relative;
+  border-radius: 14px;
+  border: 1px solid var(--a-border-strong);
+  background: #0D1625;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.conceptParallax {
+  width: 100%;
+  height: 100%;
+  transform: translate3d(var(--ox, 0px), var(--oy, 0px), 0) scale(1.03);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.conceptImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.conceptBadge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(8, 12, 20, 0.78);
+  color: #E8EDF2;
+  font: 700 10px var(--mono);
+  letter-spacing: 0.08em;
+}
+
+.conceptScanLine {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--a-accent), transparent);
+  opacity: 0.65;
+  pointer-events: none;
+  animation: conceptScan 4.5s ease-in-out infinite;
+}
+
+@keyframes conceptScan {
+  0%, 100% {
+    transform: translateY(20px);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateY(260px);
+    opacity: 0.75;
+  }
+}
+
+.conceptCaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: linear-gradient(to top, rgba(8, 12, 20, 0.9), transparent);
+  color: #F5F8FC;
+  font: 600 12px var(--mono);
+}
+
+.conceptSwitchBtn {
+  border: 1px solid var(--a-accent);
+  background: rgba(0, 0, 0, 0.55);
+  color: #FFFFFF;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font: 700 11px var(--mono);
+}
+
+/* Phase 3 Intelligence Network */
+.intelNetworkStack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.techCoreGrid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.techCorePanel,
+.techInspector,
+.ecosystemCard {
+  border-radius: 18px;
+  border: 1px solid var(--a-border-strong);
+  background: var(--a-surface);
+  box-shadow: var(--a-shadow);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: background-color 0.6s ease, border-color 0.6s ease;
+}
+
+.techCoreHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.techCoreHead h3 {
+  margin: 4px 0 0;
+  font-size: 20px;
+  color: var(--a-fg);
+}
+
+.techEyebrow {
+  display: block;
+  font: 700 10px/1.4 var(--mono);
+  letter-spacing: 0.12em;
+  color: var(--a-muted);
+}
+
+.techLegend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 600 11px var(--mono);
+  color: var(--a-muted);
+}
+
+.techLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legendDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legendUsed {
+  background: var(--a-accent);
+}
+
+.legendLearning {
+  background: var(--a-accent-2);
+}
+
+.techNetworkCanvas {
+  position: relative;
+  height: 270px;
+  border-radius: 14px;
+  border: 1px solid var(--a-border);
+  background: radial-gradient(circle at 50% 50%, var(--a-glow), transparent 72%), var(--a-bg);
+  overflow: hidden;
+}
+
+.techNetworkSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.techEdge {
+  stroke: var(--a-border-strong);
+  stroke-width: 0.45;
+  stroke-dasharray: 1.5 1.5;
+}
+
+.techEdgeActive {
+  stroke: var(--a-accent);
+  stroke-width: 0.9;
+}
+
+.techPulse {
+  fill: var(--a-muted);
+  opacity: 0.55;
+}
+
+.techPulseActive {
+  fill: var(--a-accent);
+  opacity: 1;
+}
+
+.techCoreCenter {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--a-border-strong);
+  background: var(--a-surface);
+  color: var(--a-accent-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font: 700 9.5px var(--mono);
+  pointer-events: none;
+}
+
+.aetherRoot[data-armor="classic"] .techCoreCenter {
+  color: var(--a-accent);
+}
+
+.techDomainNode {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--a-border);
+  background: var(--a-surface);
+  color: var(--a-muted);
+  font: 600 11.5px var(--font);
+  white-space: nowrap;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.techDomainNodeActive,
+.techDomainNode:hover {
+  border-color: var(--a-accent);
+  color: var(--a-fg);
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.techDomainTabs {
+  display: none;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.techPicker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.techNodePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--a-border);
+  background: var(--a-bg);
+  color: var(--a-muted);
+  font: 600 12px var(--font);
+}
+
+.techNodePillActive,
+.techNodePill:hover {
+  border-color: var(--a-accent);
+  color: var(--a-fg);
+}
+
+.techInspectorTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.techStatusBadge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font: 700 10px var(--mono);
+  border: 1px solid var(--a-border-strong);
+}
+
+.techStatusUsed {
+  color: var(--a-accent-2);
+}
+
+.aetherRoot[data-armor="classic"] .techStatusUsed {
+  color: var(--a-accent);
+}
+
+.techStatusLearning {
+  color: var(--a-muted);
+}
+
+.techInspectorTitle {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  color: var(--a-fg);
+}
+
+.techDetailBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.techDetailBlock p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--a-muted);
+}
+
+.techProjectList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.techProjectLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--a-border);
+  background: var(--a-bg);
+  color: var(--a-fg);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.techProjectLink:hover {
+  border-color: var(--a-accent);
+}
+
+.etaBarTrack {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 5px;
+}
+
+.etaBarActive {
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--a-accent-2), var(--a-accent));
+}
+
+.etaBarIdle {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--a-border);
+}
+
+.aetherPlotSvg {
+  width: 100%;
+  max-height: 220px;
+  border-radius: 10px;
+  background: var(--a-bg);
+  border: 1px solid var(--a-border);
+  padding: 6px;
+}
+
+.ecosystemFlow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.ecosystemStep {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 120px;
+}
+
+.ecosystemNode {
+  flex: 1;
+  padding: 10px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--a-border);
+  background: var(--a-bg);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ecosystemNode small {
+  font: 700 9.5px var(--mono);
+  color: var(--a-accent-2);
+}
+
+.aetherRoot[data-armor="classic"] .ecosystemNode small {
+  color: var(--a-accent);
+}
+
+.ecosystemNode strong {
+  font: 700 12px/1.25 var(--font);
+  color: var(--a-fg);
+}
+
+.ecosystemNodeActive,
+.ecosystemNode:hover {
+  border-color: var(--a-accent);
+}
+
+.ecosystemArrow {
+  color: var(--a-muted);
+  flex-shrink: 0;
+}
+
+@media (max-width: 960px) {
+  .techCoreGrid {
+    grid-template-columns: 1fr;
+  }
+  .techNetworkCanvas {
+    display: none;
+  }
+  .techDomainTabs {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conceptScanLine {
+    animation: none !important;
+    display: none;
+  }
+  .conceptParallax {
+    transform: none !important;
+  }
+  .techNetworkCanvas {
+    display: none;
+  }
+  .techDomainTabs {
+    display: flex;
+  }
+}

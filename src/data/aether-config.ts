@@ -16,7 +16,7 @@ export const AETHER_CONFIG = {
   navItems: [
     { label: "Home", href: "#aether-home" },
     { label: "Projects", href: "#aether-projects" },
-    { label: "Intelligence", href: "/#playground" },
+    { label: "Intelligence", href: "#aether-intelligence" },
     { label: "About", href: "/#about" },
     { label: "Contact", href: "/#contact" },
   ],

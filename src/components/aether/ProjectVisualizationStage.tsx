@@ -1,7 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import Image from "next/image";
+import { useRef, useState, type PointerEvent } from "react";
 import { ArrowUpRight, ChevronDown, ChevronUp, Code } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { Project } from "@/components/project-data";
@@ -18,6 +19,8 @@ const LifeLensExhibit = dynamic(() => import("./exhibits/LifeLensExhibit"), { ss
 const SignLanguageExhibit = dynamic(() => import("./exhibits/SignLanguageExhibit"), {
   ssr: false,
 });
+
+type StageTab = "overview" | "demo" | "architecture";
 
 function renderExhibit(id: string) {
   switch (id) {
@@ -42,7 +45,23 @@ export default function ProjectVisualizationStage({
   index: number;
 }) {
   const reduced = useReducedMotion();
+  const [tab, setTab] = useState<StageTab>("overview");
   const [expanded, setExpanded] = useState(false);
+  const frameRef = useRef<HTMLDivElement>(null);
+
+  const onImageMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (reduced || e.pointerType !== "mouse" || !frameRef.current) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    frameRef.current.style.setProperty("--ox", `${(nx * -8).toFixed(1)}px`);
+    frameRef.current.style.setProperty("--oy", `${(ny * -6).toFixed(1)}px`);
+  };
+
+  const onImageLeave = () => {
+    frameRef.current?.style.setProperty("--ox", "0px");
+    frameRef.current?.style.setProperty("--oy", "0px");
+  };
 
   return (
     <AnimatePresence mode="wait">
@@ -71,17 +90,72 @@ export default function ProjectVisualizationStage({
           <span className={styles.railStatus}>{project.status}</span>
         </div>
 
-        <div className={styles.stageTechRow} aria-label="Technologies used">
-          {project.tech.map((t) => (
-            <span key={t} className={styles.stageTechBadge}>
-              {t}
-            </span>
-          ))}
+        <div className={styles.stageModeRow}>
+          <div className={styles.exhibitChipRow} role="tablist" aria-label="Project view mode">
+            {(
+              [
+                ["overview", "Overview"],
+                ["demo", "Interactive Demo"],
+                ["architecture", "Architecture"],
+              ] as const
+            ).map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                role="tab"
+                aria-selected={tab === key}
+                className={`${styles.exhibitChip} ${tab === key ? styles.exhibitChipActive : ""}`}
+                onClick={() => setTab(key)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div className={styles.stageTechRow} aria-label="Technologies used">
+            {project.tech.map((t) => (
+              <span key={t} className={styles.stageTechBadge}>
+                {t}
+              </span>
+            ))}
+          </div>
         </div>
 
-        {renderExhibit(project.id)}
+        {tab === "overview" && (
+          <div
+            ref={frameRef}
+            className={styles.conceptStageFrame}
+            onPointerMove={onImageMove}
+            onPointerLeave={onImageLeave}
+          >
+            <span className={styles.conceptBadge}>CONCEPT VISUAL · PROCEDURAL 16:9</span>
+            <div className={styles.conceptParallax}>
+              <Image
+                src={`/aether/projects/${project.id}.svg`}
+                alt={`Conceptual illustration of ${project.title}`}
+                width={1280}
+                height={720}
+                className={styles.conceptImg}
+                unoptimized
+              />
+            </div>
+            <div className={styles.conceptScanLine} aria-hidden="true" />
+            <div className={styles.conceptCaption}>
+              <span>{project.shortTitle}</span>
+              <button
+                type="button"
+                className={styles.conceptSwitchBtn}
+                onClick={() => setTab("demo")}
+              >
+                Launch Interactive Demo →
+              </button>
+            </div>
+          </div>
+        )}
 
-        <ArchitectureExplorer project={project} />
+        {tab === "demo" && renderExhibit(project.id)}
+
+        {tab === "architecture" && <ArchitectureExplorer project={project} />}
 
         <div className={styles.caseStudyActions}>
           <button

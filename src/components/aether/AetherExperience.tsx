@@ -6,6 +6,7 @@ import InitializationSequence from "./InitializationSequence";
 import AetherNavigation from "./AetherNavigation";
 import AetherHero from "./AetherHero";
 import EngineeringArchives from "./EngineeringArchives";
+import IntelligenceNetwork from "./IntelligenceNetwork";
 import styles from "@/app/design-preview/preview.module.css";
 
 const INIT_SESSION_KEY = "aether-init-seen";
@@ -51,6 +52,7 @@ export default function AetherExperience() {
           onCoreClick={triggerPulse}
         />
         <EngineeringArchives />
+        <IntelligenceNetwork />
       </main>
     </div>
   );
