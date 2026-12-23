@@ -648,14 +648,41 @@
   .aetherRecruiterBtn {
     display: none;
   }
+  .aetherMobileDrawer {
+    max-height: calc(100dvh - 84px);
+    overflow-y: auto;
+  }
+  .aetherMobileLinks a,
+  .armorBtn {
+    min-height: 44px;
+  }
   .aetherHero {
-    padding: 92px 16px 28px;
+    min-height: auto;
+    justify-content: flex-start;
+    gap: 18px;
+    padding: 84px 16px 28px;
+  }
+  .aetherTopStrip {
+    gap: 10px;
+  }
+  .aetherCenterStage {
+    min-height: 0;
+    padding-block: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-block: 0;
   }
   .energyCoreWrap {
-    width: min(92vw, 350px);
+    width: clamp(190px, 52vw, 245px);
+  }
+  .aetherOverlayCopy {
+    margin-top: 0;
+    gap: 8px;
   }
   .aetherHeadline {
-    font-size: clamp(44px, 14vw, 68px);
+    font-size: clamp(42px, 12.5vw, 62px);
   }
   .aetherRole {
     letter-spacing: 0.12em;
@@ -663,6 +690,34 @@
   }
   .aetherMetaRight {
     align-items: flex-start;
+  }
+  .assistantLauncher {
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
+  .launcherMainBtn {
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    justify-content: center;
+  }
+  .launcherLabel {
+    display: none;
+  }
+  .launcherPaletteBtn {
+    height: 40px;
+    padding: 0 10px;
+  }
+  .assistantPanel {
+    width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+  }
+  .assistantForm input,
+  .aetherTermForm input {
+    font-size: 16px;
+  }
+  .aetherFooter {
+    padding-bottom: 72px;
   }
 }
 
@@ -2815,9 +2870,6 @@
 }
 
 @media (max-width: 640px) {
-  .assistantPanel {
-    max-height: calc(100dvh - 28px);
-  }
   .operatorFrame {
     max-width: 290px;
   }

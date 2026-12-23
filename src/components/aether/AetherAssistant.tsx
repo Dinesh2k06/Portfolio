@@ -119,8 +119,10 @@ export default function AetherAssistant({
               onClick={openAssistant}
               aria-label={minimized ? "Restore AETHER Assistant" : "Open AETHER Assistant"}
             >
-              <Sparkles size={15} />
-              <span>{minimized ? "Restore AETHER" : "AETHER Assistant"}</span>
+              <Sparkles size={16} aria-hidden="true" />
+              <span className={styles.launcherLabel}>
+                {minimized ? "Restore AETHER" : "AETHER Assistant"}
+              </span>
             </button>
           </div>
         )}
