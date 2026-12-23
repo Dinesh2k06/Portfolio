@@ -2804,3 +2804,21 @@
     animation: none !important;
   }
 }
+
+
+/* Phase 6 QA: Theme-aware Focus States & Mobile Keyboard dvh */
+.aetherRoot button:focus-visible,
+.aetherRoot a:focus-visible,
+.aetherRoot input:focus-visible {
+  outline: 2px solid var(--aether-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .assistantPanel {
+    max-height: calc(100dvh - 28px);
+  }
+  .operatorFrame {
+    max-width: 290px;
+  }
+}
