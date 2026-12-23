@@ -156,6 +156,7 @@ function Preview({ project }: { project: Project }) {
 export default function Projects() {
   const [filter, setFilter] = useState("All projects");
   const [selected, setSelected] = useState<Project | null>(null);
+  const [activeStep, setActiveStep] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
   const pending = useRef<HTMLElement | null>(null);
   const reduced = useReducedMotion();
@@ -164,6 +165,7 @@ export default function Projects() {
   function open(project: Project, trigger: HTMLElement) {
     pending.current = trigger;
     setSelected(project);
+    setActiveStep(0);
     dialog.current?.showModal();
   }
 
@@ -192,13 +194,14 @@ export default function Projects() {
       <div className="work-heading">
         <div>
           <p className="eyebrow section-label">
-            <span /> 01 / SELECTED WORK
+            <span /> 01 / FEATURED WORK
           </p>
           <h2 className="section-title">
             Ideas into <span className="gradient-text">impact.</span>
           </h2>
           <p className="section-lead">
-            Projects across machine learning, intelligent interfaces and full-stack engineering.
+            Engineering case studies across machine learning, intelligent interfaces, and full-stack
+            systems. Visual previews are labeled as concepts until production screenshots are added.
           </p>
         </div>
         <div className="filters" aria-label="Filter projects">
@@ -275,7 +278,7 @@ export default function Projects() {
                       className="case-link"
                       onClick={(event) => open(project, event.currentTarget)}
                     >
-                      View case study <ArrowRight size={17} />
+                      Explore case study <ArrowRight size={17} />
                     </button>
                     {project.source && (
                       <a
@@ -335,23 +338,36 @@ export default function Projects() {
             <h2 id="project-dialog-title">{selected.title}</h2>
             <p className="dialog-intro">{selected.description}</p>
             <Preview project={selected} />
+
             <div className="case-section">
-              <h3>Problem</h3>
+              <h3>Problem Statement</h3>
               <p>{selected.problem}</p>
             </div>
+
             <div className="case-section">
-              <h3>Approach</h3>
+              <h3>Solution &amp; Approach</h3>
               <p>{selected.approach}</p>
             </div>
+
             <div className="case-section">
-              <h3>Conceptual architecture</h3>
-              <div className="flow-diagram" aria-label="Conceptual project workflow">
+              <h3>System Architecture</h3>
+              <p>{selected.architecture}</p>
+            </div>
+
+            <div className="case-section">
+              <h3>Interactive Data Flow (Click a stage)</h3>
+              <div className="flow-diagram" aria-label="Interactive conceptual data flow">
                 {selected.steps.map((step, i) => (
-                  <div key={step} className="flow-item">
-                    <span>
+                  <div key={step.label} className="flow-item">
+                    <button
+                      type="button"
+                      className={activeStep === i ? "flow-step-btn active" : "flow-step-btn"}
+                      aria-pressed={activeStep === i}
+                      onClick={() => setActiveStep(i)}
+                    >
                       <small className="flow-step-num">0{i + 1}</small>
-                      {step}
-                    </span>
+                      <span>{step.label}</span>
+                    </button>
                     {i < selected.steps.length - 1 && (
                       <span className="flow-connector" aria-hidden="true">
                         <ArrowRight size={16} />
@@ -360,11 +376,26 @@ export default function Projects() {
                   </div>
                 ))}
               </div>
+              {selected.steps[activeStep] && (
+                <div className="flow-detail-box" role="status" aria-live="polite">
+                  <strong>
+                    Stage 0{activeStep + 1} · {selected.steps[activeStep].label}:
+                  </strong>{" "}
+                  <span>{selected.steps[activeStep].detail}</span>
+                </div>
+              )}
             </div>
+
             <div className="case-section">
-              <h3>Next steps</h3>
+              <h3>Technical Challenges</h3>
+              <p>{selected.challenges}</p>
+            </div>
+
+            <div className="case-section">
+              <h3>Next Steps</h3>
               <p>{selected.next}</p>
             </div>
+
             <div className="tags">
               {selected.tech.map((tech) => (
                 <span key={tech}>{tech}</span>
@@ -377,7 +408,7 @@ export default function Projects() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                View source <ArrowUpRight size={17} />
+                View repository <ArrowUpRight size={17} />
               </a>
             )}
           </div>

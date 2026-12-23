@@ -56,7 +56,7 @@ export default function StatsDashboard() {
       <div className="section-heading activity-heading">
         <div>
           <p className="eyebrow section-label">
-            <span /> 04 / DEVELOPMENT ACTIVITY
+            <span /> 05 / DEVELOPMENT ACTIVITY
           </p>
           <h2 className="section-title">
             Always <span className="gradient-text">learning.</span>
