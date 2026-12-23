@@ -1,7 +1,16 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, Braces, Briefcase } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  Braces,
+  Briefcase,
+  Cpu,
+  GraduationCap,
+  Sparkles,
+} from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef, type PointerEvent } from "react";
 import { Github, Linkedin } from "./Icons";
@@ -9,19 +18,26 @@ import { MagneticButton } from "./MotionPrimitives";
 import { usePortfolioMode } from "./PortfolioModeProvider";
 import { PROFILE } from "@/data/portfolio-profile";
 
+const NeuralCanvas = dynamic(() => import("./NeuralCanvas"), { ssr: false });
+
+const nodes = [
+  [7, 18], [16, 64], [25, 31], [35, 73], [41, 16], [53, 45],
+  [64, 13], [72, 69], [84, 27], [91, 79], [13, 87], [54, 94],
+];
+
 const easeOutExpo = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
   const reduced = useReducedMotion();
   const { setMode } = usePortfolioMode();
   const heroRef = useRef<HTMLElement>(null);
+  const portrait = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
   });
-  const titleShift = useTransform(scrollYProgress, [0, 1], ["0%", "-8%"]);
-  const portraitShift = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "16%"]);
 
   function onHeroMove(e: PointerEvent<HTMLElement>) {
     if (reduced || e.pointerType !== "mouse" || !heroRef.current) return;
@@ -37,151 +53,200 @@ export default function Hero() {
     heroRef.current?.style.setProperty("--hy", "0");
   }
 
+  function parallax(e: PointerEvent<HTMLDivElement>) {
+    if (reduced || e.pointerType !== "mouse" || !portrait.current) return;
+    const box = e.currentTarget.getBoundingClientRect();
+    const rx = (0.5 - (e.clientY - box.top) / box.height) * 9;
+    const ry = ((e.clientX - box.left) / box.width - 0.5) * 11;
+    const px = ((e.clientX - box.left) / box.width) * 100;
+    const py = ((e.clientY - box.top) / box.height) * 100;
+    portrait.current.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+    portrait.current.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+    portrait.current.style.setProperty("--px", `${px.toFixed(1)}%`);
+    portrait.current.style.setProperty("--py", `${py.toFixed(1)}%`);
+  }
+
+  const reset = () => {
+    portrait.current?.style.setProperty("--rx", "0deg");
+    portrait.current?.style.setProperty("--ry", "0deg");
+  };
+
   const enter = (delay: number) =>
     reduced
       ? {}
       : {
-          initial: { opacity: 0, y: 22 },
+          initial: { opacity: 0, y: 20 },
           animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.72, delay, ease: easeOutExpo },
+          transition: { duration: 0.7, delay, ease: easeOutExpo },
         };
 
   return (
     <section
       id="home"
       ref={heroRef}
-      className="editorial-hero"
+      className="hero"
       onPointerMove={onHeroMove}
       onPointerLeave={onHeroLeave}
     >
-      {/* Interactive Swiss Graphic Layer */}
-      <div className="editorial-shapes" aria-hidden="true">
-        <div className="editorial-grid-lines" />
-        <div className="shape-disc" />
-        <div className="shape-lime-bar" />
-        <div className="shape-reticle">
-          <span />
-          <span />
-        </div>
-      </div>
+      <motion.div
+        className="hero-effects"
+        aria-hidden="true"
+        style={reduced ? undefined : { y: bgY }}
+      >
+        <div className="aurora aurora-one" />
+        <div className="aurora aurora-two" />
+        <div className="aurora aurora-three" />
+        <div className="hero-mouse-glow" />
+        <div className="hero-grid" />
+        <NeuralCanvas />
+        {nodes.map(([x, y], i) => (
+          <span
+            key={i}
+            className="star"
+            style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${i * 0.47}s` }}
+          />
+        ))}
+      </motion.div>
 
-      <div className="container editorial-hero-inner">
-        {/* Top Swiss Meta Strip */}
-        <motion.div className="editorial-meta-bar" {...enter(0.02)}>
-          <span className="editorial-tag">
-            <span className="status-dot" /> 00 / BEYOND THE ALGORITHM
-          </span>
-          <span className="editorial-role">{PROFILE.title.toUpperCase()}</span>
-          <span className="editorial-edu">
-            {PROFILE.education.cgpa} CGPA · B.TECH AI &amp; DS
-          </span>
-        </motion.div>
+      <div className="container hero-inner">
+        <div className="hero-copy">
+          <motion.div className="eyebrow intro-label" {...enter(0.02)}>
+            <span className="status-dot" /> AI/ML &amp; FULL STACK DEVELOPER
+          </motion.div>
 
-        {/* Center Monumental Stage: Oversized DINESH + Integrated Portrait */}
-        <div className="editorial-stage">
-          <motion.div
-            className="editorial-wordmark-wrap"
-            style={reduced ? undefined : { x: titleShift }}
-            {...(reduced
-              ? {}
-              : {
-                  initial: { opacity: 0, y: 30 },
-                  animate: { opacity: 1, y: 0 },
-                  transition: { duration: 0.8, delay: 0.08, ease: easeOutExpo },
-                })}
-          >
-            <h1 className="editorial-monument">
-              <span className="monument-line">
-                <span className="monument-solid">DI</span>
-                <span className="monument-gradient">NESH</span>
-              </span>
-              <span className="monument-subline">
-                BEYOND THE <em>ALGORITHM</em>
-              </span>
+          <motion.div className="hero-display-stack" {...enter(0.09)}>
+            <span className="hero-oversized name-gradient">{PROFILE.monogram}</span>
+            <h1 className="hero-beyond">
+              {PROFILE.tagline}
+              <span className="hero-beyond-dot">.</span>
             </h1>
           </motion.div>
 
-          <motion.div
-            className="editorial-portrait-mask"
-            style={reduced ? undefined : { y: portraitShift }}
-            {...(reduced
-              ? {}
-              : {
-                  initial: { opacity: 0, clipPath: "inset(18% 0% 0% 0%)" },
-                  animate: { opacity: 1, clipPath: "inset(0% 0% 0% 0%)" },
-                  transition: { duration: 0.9, delay: 0.16, ease: easeOutExpo },
-                })}
-          >
-            <Image
-              src="/assets/profile-v2.webp"
-              alt="Dinesh S"
-              width={1254}
-              height={1254}
-              sizes="(max-width: 780px) 78vw, 380px"
-              preload
-            />
-            <div className="editorial-portrait-index" aria-hidden="true">
-              <span>FIG. 01</span>
-              <span>DINESH S</span>
-            </div>
+          <motion.p className="hero-description" {...enter(0.18)}>
+            I’m <strong>{PROFILE.name}</strong> — turning data, models, and ideas into thoughtful
+            full-stack software. An interactive exhibition of machine learning prototypes, system
+            architecture, and creative engineering.
+          </motion.p>
+
+          <motion.div className="hero-actions" {...enter(0.25)}>
+            <MagneticButton>
+              <a className="button button-primary" href="#projects">
+                Explore exhibits <ArrowRight size={20} />
+              </a>
+            </MagneticButton>
+            <MagneticButton strength={0.18}>
+              <button
+                type="button"
+                className="button button-secondary"
+                onClick={() => setMode("recruiter")}
+              >
+                <Briefcase size={17} /> Recruiter view
+              </button>
+            </MagneticButton>
+          </motion.div>
+
+          <motion.div className="social-line" {...enter(0.32)}>
+            <a
+              href={PROFILE.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+            >
+              <Github size={19} />
+              <span>GitHub</span>
+            </a>
+            <a
+              href={PROFILE.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile"
+            >
+              <Linkedin size={19} />
+              <span>LinkedIn</span>
+            </a>
+            <a href={PROFILE.links.leetcode} target="_blank" rel="noopener noreferrer">
+              <Braces size={19} />
+              <span>LeetCode</span>
+            </a>
           </motion.div>
         </div>
 
-        {/* Bottom Asymmetric Editorial Band */}
-        <motion.div className="editorial-bottom" {...enter(0.26)}>
-          <div className="editorial-statement">
-            <p>
-              <strong>{PROFILE.name}</strong> — engineering intelligent software where machine
-              learning meets tactile, human-centered interfaces.
-            </p>
-            <div className="editorial-cta-row">
-              <MagneticButton>
-                <a className="button button-primary" href="#projects">
-                  Explore exhibits <ArrowUpRight size={17} />
-                </a>
-              </MagneticButton>
-              <MagneticButton strength={0.18}>
-                <button
-                  type="button"
-                  className="button button-secondary"
-                  onClick={() => setMode("recruiter")}
-                >
-                  <Briefcase size={16} /> Recruiter mode
-                </button>
-              </MagneticButton>
-              <div className="editorial-socials">
-                <a
-                  href={PROFILE.links.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub profile"
-                >
-                  <Github size={17} />
-                  <span>GitHub</span>
-                </a>
-                <a
-                  href={PROFILE.links.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn profile"
-                >
-                  <Linkedin size={17} />
-                  <span>LinkedIn</span>
-                </a>
-                <a href={PROFILE.links.leetcode} target="_blank" rel="noopener noreferrer">
-                  <Braces size={17} />
-                  <span>LeetCode</span>
-                </a>
+        <motion.div
+          className="hero-visual"
+          onPointerMove={parallax}
+          onPointerLeave={reset}
+          {...(reduced
+            ? {}
+            : {
+                initial: { opacity: 0, scale: 0.96, y: 20 },
+                animate: { opacity: 1, scale: 1, y: 0 },
+                transition: { duration: 0.75, delay: 0.14, ease: easeOutExpo },
+              })}
+        >
+          <div className="portrait-stage" ref={portrait}>
+            <div className="orbit orbit-outer" />
+            <div className="orbit orbit-inner" />
+            <div className="portrait-glow" />
+            <div className="portrait-frame">
+              <div className="portrait-rim" aria-hidden="true" />
+              <div className="portrait-sheen" aria-hidden="true" />
+              <div className="portrait-image">
+                <Image
+                  src="/assets/profile-v2.webp"
+                  alt="Dinesh S"
+                  width={1254}
+                  height={1254}
+                  sizes="(max-width: 720px) 85vw, 420px"
+                  preload
+                />
+              </div>
+              <div className="portrait-caption">
+                <span>
+                  <span className="status-dot" /> DINESH S
+                </span>
+                <span>AI &amp; DATA SCIENCE</span>
               </div>
             </div>
+            <div className="float-chip float-top">
+              <span className="chip-icon cyan">
+                <Cpu size={20} />
+              </span>
+              <span>
+                <strong>Machine learning</strong>
+                <small>Models &amp; data</small>
+              </span>
+            </div>
+            <div className="float-chip float-bottom">
+              <span className="chip-icon violet">
+                <Sparkles size={20} />
+              </span>
+              <span>
+                <strong>Full-stack systems</strong>
+                <small>Intelligent applications</small>
+              </span>
+            </div>
+            <div className="float-dot" />
           </div>
+        </motion.div>
 
-          <a href="#projects" className="editorial-scroll-cue">
-            <span>SCROLL TO ENTER</span>
-            <span className="editorial-scroll-pill">
-              <ArrowDown size={16} />
-            </span>
+        <motion.div className="hero-bottom" {...enter(0.36)}>
+          <a href="#projects" className="explore-link">
+            <span className="scroll-circle">
+              <ArrowDown size={17} />
+            </span>{" "}
+            Enter the exhibition
           </a>
+          <div className="hero-facts">
+            <span>
+              <GraduationCap size={18} /> B.Tech AI &amp; DS
+            </span>
+            <span className="fact-divider" />
+            <span>
+              <strong>{PROFILE.education.cgpa}</strong> CGPA
+            </span>
+            <span className="fact-divider" />
+            <span>5 digital exhibits</span>
+          </div>
         </motion.div>
       </div>
     </section>

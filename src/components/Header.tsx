@@ -1,18 +1,28 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
-import { ArrowUpRight, Command, Menu, Moon, Search, Sun, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Briefcase,
+  Command,
+  Menu,
+  Moon,
+  Search,
+  Sparkles,
+  Sun,
+  X,
+} from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useTheme } from "./ThemeProvider";
 import { usePortfolioMode } from "./PortfolioModeProvider";
 
 const experienceNav = [
-  { id: "home", label: "Studio" },
+  { id: "home", label: "Home" },
   { id: "projects", label: "Exhibits" },
-  { id: "playground", label: "Canvas" },
+  { id: "playground", label: "Intelligence" },
   { id: "skills", label: "Lab" },
   { id: "about", label: "Journey" },
-  { id: "activity", label: "Stats" },
+  { id: "activity", label: "Telemetry" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -125,21 +135,23 @@ export default function Header() {
       <a className="skip-link" href={`#${nav[1]?.id ?? "projects"}`}>
         Skip to content
       </a>
-
-      <header className={`studio-header${scrolled ? " scrolled" : ""}`}>
-        <nav className="studio-nav container" aria-label="Main navigation">
+      <header className="header">
+        <nav className={`nav-shell${scrolled ? " scrolled" : ""}`} aria-label="Main navigation">
           <a
             href={`#${nav[0].id}`}
-            className="studio-brand"
+            className="wordmark"
             onClick={() => setMobileOpen(false)}
-            aria-label="Dinesh Studio Home"
+            aria-label="Dinesh home"
           >
-            <span className="studio-mark" aria-hidden="true" />
-            <span>DINESH</span>
-            <span className="studio-mark-sub">/ STUDIO</span>
+            <span className="brand-icon" aria-hidden="true">
+              D<span>.</span>
+            </span>
+            <span className="brand-label">
+              dinesh<span className="muted">.dev</span>
+            </span>
           </a>
 
-          <div className="studio-links">
+          <div className="nav-links">
             {nav.map((item) => {
               const isActive = active === item.id;
               return (
@@ -148,73 +160,75 @@ export default function Header() {
                   href={`#${item.id}`}
                   aria-current={isActive ? "location" : undefined}
                 >
-                  <span>{item.label}</span>
                   {isActive &&
                     (reduced ? (
-                      <span className="studio-active-line" aria-hidden="true" />
+                      <span className="nav-active-pill" aria-hidden="true" />
                     ) : (
                       <motion.span
-                        layoutId="studio-active-line"
-                        className="studio-active-line"
+                        layoutId="nav-active-pill"
+                        className="nav-active-pill"
                         aria-hidden="true"
-                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
                       />
                     ))}
+                  <span>{item.label}</span>
                 </a>
               );
             })}
           </div>
 
-          <div className="studio-actions">
-            <div className="studio-mode-switch" role="group" aria-label="Portfolio exploration mode">
+          <div className="nav-actions">
+            <div className="mode-switch" role="group" aria-label="Portfolio exploration mode">
               <button
                 type="button"
                 aria-pressed={mode === "experience"}
-                className={mode === "experience" ? "studio-mode-btn active" : "studio-mode-btn"}
+                className={mode === "experience" ? "mode-btn active" : "mode-btn"}
                 onClick={() => switchMode("experience")}
+                title="Immersive Experience Mode"
               >
-                Experience
+                <Sparkles size={13} />
+                <span>Experience</span>
               </button>
               <button
                 type="button"
                 aria-pressed={mode === "recruiter"}
-                className={mode === "recruiter" ? "studio-mode-btn active" : "studio-mode-btn"}
+                className={mode === "recruiter" ? "mode-btn active" : "mode-btn"}
                 onClick={() => switchMode("recruiter")}
+                title="Fast Recruiter Mode"
               >
-                Recruiter
+                <Briefcase size={13} />
+                <span>Recruiter</span>
               </button>
             </div>
 
             <button
               type="button"
-              className="studio-icon-btn command-trigger"
+              className="icon-button command-trigger"
               onClick={openPalette}
               aria-label="Open quick navigation"
               title="Quick navigation (Ctrl or Cmd + K)"
             >
-              <Command size={15} />
+              <Command size={17} />
               <span>K</span>
             </button>
-
             <button
               type="button"
-              className="studio-icon-btn"
+              className="icon-button"
               onClick={toggleTheme}
-              aria-label={theme === "dark" ? "Switch to warm ivory theme" : "Switch to carbon dark theme"}
-              title={theme === "dark" ? "Warm Ivory Light" : "Carbon Dark"}
+              aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+              title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
             >
-              {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+              {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
             </button>
-
             <button
               type="button"
-              className="studio-icon-btn mobile-menu"
+              className="icon-button mobile-menu"
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               onClick={() => setMobileOpen(!mobileOpen)}
             >
-              {mobileOpen ? <X size={19} /> : <Menu size={19} />}
+              {mobileOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </nav>
@@ -222,44 +236,42 @@ export default function Header() {
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
-              className="studio-mobile-drawer container"
+              className="mobile-links"
               id="mobile-navigation"
-              initial={reduced ? false : { opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduced ? undefined : { opacity: 0, y: -6 }}
-              transition={{ duration: reduced ? 0 : 0.18, ease: [0.22, 1, 0.36, 1] }}
+              initial={reduced ? false : { opacity: 0, y: -8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={reduced ? undefined : { opacity: 0, y: -6, scale: 0.98 }}
+              transition={{ duration: reduced ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="mobile-mode-row" role="group" aria-label="Switch exploration mode">
+              <div className="mobile-mode-row" role="group" aria-label="Switch mode">
                 <button
                   type="button"
                   aria-pressed={mode === "experience"}
-                  className={mode === "experience" ? "studio-mode-btn active" : "studio-mode-btn"}
+                  className={mode === "experience" ? "mode-btn active" : "mode-btn"}
                   onClick={() => switchMode("experience")}
                 >
-                  Experience Mode
+                  <Sparkles size={13} /> Experience Mode
                 </button>
                 <button
                   type="button"
                   aria-pressed={mode === "recruiter"}
-                  className={mode === "recruiter" ? "studio-mode-btn active" : "studio-mode-btn"}
+                  className={mode === "recruiter" ? "mode-btn active" : "mode-btn"}
                   onClick={() => switchMode("recruiter")}
                 >
-                  Recruiter Mode
+                  <Briefcase size={13} /> Recruiter Mode
                 </button>
               </div>
-              <div className="studio-mobile-links">
-                {nav.map((item) => (
-                  <a
-                    key={item.id}
-                    href={`#${item.id}`}
-                    aria-current={active === item.id ? "location" : undefined}
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    <span>{item.label}</span>
-                    <ArrowUpRight size={15} />
-                  </a>
-                ))}
-              </div>
+              {nav.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  aria-current={active === item.id ? "location" : undefined}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {item.label}
+                  <ArrowUpRight size={16} />
+                </a>
+              ))}
             </motion.div>
           )}
         </AnimatePresence>
