@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F8FC"/>
+      <stop offset="100%" stop-color="#DCE5F0"/>
+    </linearGradient>
+    <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#C4CDD8"/>
+      <stop offset="100%" stop-color="#7F91A8"/>
+    </linearGradient>
+    <linearGradient id="energyGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0066FF"/>
+      <stop offset="100%" stop-color="#00D9FF"/>
+    </linearGradient>
+    <radialGradient id="ambientGlow" cx="640" cy="360" r="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00D9FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#00D9FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+  <circle cx="640" cy="360" r="420" fill="url(#ambientGlow)"/>
+  <g stroke="rgba(20, 35, 55, 0.08)" stroke-width="1">
+    <path d="M0 180H1280M0 360H1280M0 540H1280M320 0V720M640 0V720M960 0V720"/>
+  </g>
+  
+    <!-- Vision Workstation Base -->
+    <polygon points="640,590 200,380 640,170 1080,380" fill="#FFFFFF" stroke="#C4CDD8" stroke-width="2"/>
+    <polygon points="200,380 640,590 640,624 200,414" fill="#D6DFEB"/>
+    <polygon points="640,590 1080,380 1080,414 640,624" fill="#C4CDD8"/>
+    <!-- Camera Module -->
+    <g transform="translate(275,275)">
+      <rect x="0" y="0" width="120" height="86" rx="16" fill="url(#metalGrad)" stroke="#00D9FF" stroke-width="2.5"/>
+      <circle cx="60" cy="43" r="24" fill="#DCE5F0" stroke="#00D9FF" stroke-width="4"/>
+      <circle cx="60" cy="43" r="9" fill="#00D9FF"/>
+    </g>
+    <!-- Optical Capture Cone -->
+    <polygon points="395,318 545,215 545,455" fill="#00D9FF" fill-opacity="0.10"/>
+    <!-- Stylized Hand + Landmark Points -->
+    <g stroke="url(#energyGrad)" stroke-width="4" stroke-linecap="round">
+      <line x1="575" y1="445" x2="550" y2="330"/><line x1="550" y1="330" x2="532" y2="245"/>
+      <line x1="575" y1="445" x2="595" y2="310"/><line x1="595" y1="310" x2="602" y2="215"/>
+      <line x1="575" y1="445" x2="642" y2="318"/><line x1="642" y1="318" x2="660" y2="225"/>
+      <line x1="575" y1="445" x2="682" y2="345"/><line x1="682" y1="345" x2="708" y2="265"/>
+      <line x1="575" y1="445" x2="495" y2="385"/><line x1="495" y1="385" x2="462" y2="330"/>
+    </g>
+    <g fill="#FFFFFF" stroke="#00D9FF" stroke-width="3">
+      <circle cx="575" cy="445" r="10"/>
+      <circle cx="550" cy="330" r="7"/><circle cx="532" cy="245" r="7"/>
+      <circle cx="595" cy="310" r="7"/><circle cx="602" cy="215" r="7"/>
+      <circle cx="642" cy="318" r="7"/><circle cx="660" cy="225" r="7"/>
+      <circle cx="682" cy="345" r="7"/><circle cx="708" cy="265" r="7"/>
+      <circle cx="495" cy="385" r="7"/><circle cx="462" cy="330" r="7"/>
+    </g>
+    <!-- Recognition-to-Text Output Panel -->
+    <g transform="translate(765,245)">
+      <rect x="8" y="14" width="215" height="190" rx="16" fill="rgba(20, 35, 55, 0.16)"/>
+      <rect x="0" y="0" width="215" height="190" rx="16" fill="rgba(255, 255, 255, 0.65)" stroke="#00D9FF" stroke-width="2.5"/>
+      <rect x="24" y="34" width="165" height="18" rx="9" fill="url(#energyGrad)"/>
+      <rect x="24" y="74" width="130" height="14" rx="7" fill="#C4CDD8"/>
+      <rect x="24" y="106" width="150" height="14" rx="7" fill="#C4CDD8"/>
+      <rect x="24" y="140" width="90" height="22" rx="8" fill="#0066FF" fill-opacity="0.7"/>
+    </g>
+  
+</svg>
