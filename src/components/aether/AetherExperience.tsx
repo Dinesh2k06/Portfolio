@@ -51,7 +51,7 @@ export default function AetherExperience() {
           pulseCount={pulseCount}
           onCoreClick={triggerPulse}
         />
-        <EngineeringArchives />
+        <EngineeringArchives armorMode={armorMode} />
         <IntelligenceNetwork />
       </main>
     </div>

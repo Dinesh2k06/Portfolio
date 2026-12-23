@@ -6,8 +6,17 @@ import { useRef, useState, type PointerEvent } from "react";
 import { ArrowUpRight, ChevronDown, ChevronUp, Code } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { Project } from "@/components/project-data";
+import type { AetherThemeMode } from "@/data/aether-config";
 import ArchitectureExplorer from "./ArchitectureExplorer";
 import styles from "@/app/design-preview/preview.module.css";
+
+const ARTWORK_SLUG: Record<string, string> = {
+  bus: "bus",
+  job: "jobshield",
+  energy: "energy",
+  life: "life-lens",
+  sign: "sign-language",
+};
 
 const BusTransitExhibit = dynamic(() => import("./exhibits/BusTransitExhibit"), { ssr: false });
 const JobShieldExhibit = dynamic(() => import("./exhibits/JobShieldExhibit"), { ssr: false });
@@ -40,14 +49,17 @@ function renderExhibit(id: string) {
 export default function ProjectVisualizationStage({
   project,
   index,
+  armorMode,
 }: {
   project: Project;
   index: number;
+  armorMode: AetherThemeMode;
 }) {
   const reduced = useReducedMotion();
   const [tab, setTab] = useState<StageTab>("overview");
   const [expanded, setExpanded] = useState(false);
   const frameRef = useRef<HTMLDivElement>(null);
+  const slug = ARTWORK_SLUG[project.id] ?? project.id;
 
   const onImageMove = (e: PointerEvent<HTMLDivElement>) => {
     if (reduced || e.pointerType !== "mouse" || !frameRef.current) return;
@@ -128,18 +140,37 @@ export default function ProjectVisualizationStage({
             onPointerMove={onImageMove}
             onPointerLeave={onImageLeave}
           >
-            <span className={styles.conceptBadge}>CONCEPT VISUAL · PROCEDURAL 16:9</span>
+            <span className={styles.conceptBadge}>CONCEPT ILLUSTRATION · 16:9</span>
             <div className={styles.conceptParallax}>
-              <Image
-                src={`/aether/projects/${project.id}.svg`}
-                alt={`Conceptual illustration of ${project.title}`}
-                width={1280}
-                height={720}
-                className={styles.conceptImg}
-                unoptimized
-              />
+              <div
+                className={styles.conceptLayer}
+                style={{ opacity: armorMode === "superior" ? 1 : 0 }}
+                aria-hidden={armorMode !== "superior"}
+              >
+                <Image
+                  src={`/aether/projects/superior/${slug}.svg`}
+                  alt={`Superior Mode concept illustration of ${project.title}`}
+                  width={1280}
+                  height={720}
+                  className={styles.conceptImg}
+                  unoptimized
+                />
+              </div>
+              <div
+                className={styles.conceptLayer}
+                style={{ opacity: armorMode === "classic" ? 1 : 0 }}
+                aria-hidden={armorMode !== "classic"}
+              >
+                <Image
+                  src={`/aether/projects/classic/${slug}.svg`}
+                  alt={`Classic Mode concept illustration of ${project.title}`}
+                  width={1280}
+                  height={720}
+                  className={styles.conceptImg}
+                  unoptimized
+                />
+              </div>
             </div>
-            <div className={styles.conceptScanLine} aria-hidden="true" />
             <div className={styles.conceptCaption}>
               <span>{project.shortTitle}</span>
               <button

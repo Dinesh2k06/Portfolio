@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { projects } from "@/components/project-data";
+import type { AetherThemeMode } from "@/data/aether-config";
 import ProjectSelector from "./ProjectSelector";
 import ProjectVisualizationStage from "./ProjectVisualizationStage";
 import styles from "@/app/design-preview/preview.module.css";
 
-export default function EngineeringArchives() {
+export default function EngineeringArchives({ armorMode }: { armorMode: AetherThemeMode }) {
   const [selectedId, setSelectedId] = useState<string>(projects[0].id);
   const selectedIndex = Math.max(
     0,
@@ -45,7 +46,11 @@ export default function EngineeringArchives() {
             selectedId={selectedProject.id}
             onSelect={setSelectedId}
           />
-          <ProjectVisualizationStage project={selectedProject} index={selectedIndex} />
+          <ProjectVisualizationStage
+            project={selectedProject}
+            index={selectedIndex}
+            armorMode={armorMode}
+          />
         </div>
       </section>
     </>
