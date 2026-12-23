@@ -1,175 +1,270 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import { useTheme } from './ThemeProvider';
-import { Sun, Moon, Menu, X, ArrowUpRight, Terminal } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { ArrowUpRight, Command, Menu, Moon, Search, Sun, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useTheme } from "./ThemeProvider";
 
-const NAV_ITEMS = [
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Stats', href: '#stats' },
-  { label: 'Contact', href: '#contact' },
+const nav = [
+  { id: "home", label: "Home" },
+  { id: "projects", label: "Work" },
+  { id: "about", label: "About" },
+  { id: "skills", label: "Stack" },
+  { id: "activity", label: "Activity" },
+  { id: "terminal", label: "Terminal" },
+  { id: "contact", label: "Contact" },
 ];
 
 export default function Header() {
   const { theme, toggleTheme } = useTheme();
+  const reduced = useReducedMotion();
+  const [active, setActive] = useState("home");
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [paletteIndex, setPaletteIndex] = useState(0);
+  const palette = useRef<HTMLDialogElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
 
-  // Monitor scroll for header background styling
+  const filteredNav = useMemo(
+    () => nav.filter((item) => item.label.toLowerCase().includes(query.toLowerCase())),
+    [query]
+  );
+
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-      
-      // Update custom scroll indicator width
-      const scrollIndicator = document.querySelector('.scroll-indicator') as HTMLElement;
-      if (scrollIndicator) {
-        const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-        if (totalHeight > 0) {
-          const scrollPct = (window.scrollY / totalHeight) * 100;
-          scrollIndicator.style.width = `${scrollPct}%`;
-        }
+    let frame = 0;
+    const readScroll = () => {
+      frame = 0;
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (bar.current) {
+        bar.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
       }
+      const section = [...nav]
+        .reverse()
+        .find(({ id }) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= 145);
+      setActive(section?.id ?? "home");
     };
-    
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const scroll = () => {
+      if (!frame) frame = requestAnimationFrame(readScroll);
+    };
+    readScroll();
+    window.addEventListener("scroll", scroll, { passive: true });
+    window.addEventListener("resize", scroll);
+    return () => {
+      window.removeEventListener("scroll", scroll);
+      window.removeEventListener("resize", scroll);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    setMobileMenuOpen(false);
-    const targetElement = document.querySelector(href);
-    if (targetElement) {
-      const headerOffset = 80;
-      const elementPosition = targetElement.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-      
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth',
-      });
+  useEffect(() => {
+    const keys = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (palette.current?.open) palette.current.close();
+        else {
+          setQuery("");
+          setPaletteIndex(0);
+          palette.current?.showModal();
+        }
+      } else if (event.key === "Escape" && mobileOpen) {
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener("keydown", keys);
+    return () => window.removeEventListener("keydown", keys);
+  }, [mobileOpen]);
+
+  const openPalette = () => {
+    setQuery("");
+    setPaletteIndex(0);
+    palette.current?.showModal();
+  };
+
+  const onPaletteKeyDown = (e: ReactKeyboardEvent<HTMLInputElement>) => {
+    if (!filteredNav.length) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setPaletteIndex((i) => (i + 1) % filteredNav.length);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setPaletteIndex((i) => (i - 1 + filteredNav.length) % filteredNav.length);
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      const target = filteredNav[paletteIndex] ?? filteredNav[0];
+      if (target) {
+        palette.current?.close();
+        document.getElementById(target.id)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+      }
     }
   };
 
   return (
     <>
-      <div className="scroll-indicator" />
-      <header
-        className={`sticky top-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? 'py-3 bg-white/75 dark:bg-[#030303]/75 backdrop-blur-md border-b border-black/5 dark:border-white/5'
-            : 'py-5 bg-transparent border-b border-transparent'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-          {/* Logo / Title */}
+      <div className="scroll-progress" ref={bar} aria-hidden="true" />
+      <a className="skip-link" href="#projects">
+        Skip to work
+      </a>
+      <header className="header">
+        <nav className={`nav-shell${scrolled ? " scrolled" : ""}`} aria-label="Main navigation">
           <a
-            href="#"
-            onClick={(e) => handleNavClick(e, '#')}
-            className="flex items-center gap-2 font-display font-bold text-xl tracking-tight text-zinc-900 dark:text-white"
+            href="#home"
+            className="wordmark"
+            onClick={() => setMobileOpen(false)}
+            aria-label="Dinesh home"
           >
-            <div className="p-1.5 rounded-lg bg-[var(--brand-color-2)] text-white">
-              <Terminal size={18} />
-            </div>
-            <span>Dinesh<span className="text-[var(--brand-color-3)]">.</span></span>
+            <span className="brand-icon" aria-hidden="true">
+              D<span>.</span>
+            </span>
+            <span className="brand-label">
+              dinesh<span className="muted">.dev</span>
+            </span>
           </a>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={(e) => handleNavClick(e, item.href)}
-                className="text-sm font-medium text-zinc-600 dark:text-zinc-300 hover:text-[var(--brand-color-3)] dark:hover:text-[var(--brand-color-3)] transition-colors duration-200"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-
-          {/* Actions (Toggle Theme & CTA) */}
-          <div className="hidden md:flex items-center gap-4">
-            <button
-              onClick={toggleTheme}
-              id="desktop-theme-toggle"
-              aria-label="Toggle Theme"
-              className="p-2 rounded-xl text-zinc-600 dark:text-zinc-300 hover:bg-black/5 dark:hover:bg-white/5 transition-colors border border-black/5 dark:border-white/5"
-            >
-              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
-            
-            <a
-              href="/assets/dinesh_resume.pdf"
-              download="Dinesh_S_Resume.pdf"
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-[var(--brand-color-2)] text-white hover:bg-[#F43F5E] transition-all duration-300 shadow-sm"
-            >
-              <span>Resume</span>
-              <ArrowUpRight size={14} />
-            </a>
-          </div>
-
-          {/* Mobile Right Controls */}
-          <div className="flex md:hidden items-center gap-2">
-            <button
-              onClick={toggleTheme}
-              id="mobile-theme-toggle"
-              aria-label="Toggle Theme"
-              className="p-2 rounded-xl text-zinc-600 dark:text-zinc-300 hover:bg-black/5 dark:hover:bg-white/5 transition-colors border border-black/5 dark:border-white/5"
-            >
-              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
-            
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              id="mobile-menu-toggle"
-              aria-label="Toggle Menu"
-              className="p-2 rounded-xl text-zinc-600 dark:text-zinc-300 hover:bg-black/5 dark:hover:bg-white/5 transition-colors border border-black/5 dark:border-white/5"
-            >
-              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Dropdown Panel */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.25 }}
-              className="md:hidden border-t border-black/5 dark:border-white/5 bg-white/95 dark:bg-[#030303]/95 backdrop-blur-md overflow-hidden"
-            >
-              <div className="px-6 py-6 flex flex-col gap-5">
-                {NAV_ITEMS.map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    onClick={(e) => handleNavClick(e, item.href)}
-                    className="text-base font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[var(--brand-color-3)] dark:hover:text-[var(--brand-color-3)] transition-colors duration-200"
-                  >
-                    {item.label}
-                  </a>
-                ))}
-                
+          <div className="nav-links">
+            {nav.map((item) => {
+              const isActive = active === item.id;
+              return (
                 <a
-                  href="/assets/dinesh_resume.pdf"
-                  download="Dinesh_S_Resume.pdf"
-                  className="flex items-center justify-center gap-1.5 w-full py-3 rounded-xl text-sm font-semibold bg-[var(--brand-color-2)] text-white hover:bg-[#F43F5E] transition-all duration-300 shadow-sm"
+                  key={item.id}
+                  href={`#${item.id}`}
+                  aria-current={isActive ? "location" : undefined}
                 >
-                  <span>Download Resume</span>
-                  <ArrowUpRight size={14} />
+                  {isActive &&
+                    (reduced ? (
+                      <span className="nav-active-pill" aria-hidden="true" />
+                    ) : (
+                      <motion.span
+                        layoutId="nav-active-pill"
+                        className="nav-active-pill"
+                        aria-hidden="true"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      />
+                    ))}
+                  <span>{item.label}</span>
                 </a>
-              </div>
+              );
+            })}
+          </div>
+
+          <div className="nav-actions">
+            <button
+              type="button"
+              className="icon-button command-trigger"
+              onClick={openPalette}
+              aria-label="Open quick navigation"
+              title="Quick navigation (Ctrl or Cmd + K)"
+            >
+              <Command size={17} />
+              <span>K</span>
+            </button>
+            <button
+              type="button"
+              className="icon-button"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+              title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            >
+              {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
+            </button>
+            <a className="nav-contact" href="#contact">
+              Let’s talk <ArrowUpRight size={15} />
+            </a>
+            <button
+              type="button"
+              className="icon-button mobile-menu"
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              onClick={() => setMobileOpen(!mobileOpen)}
+            >
+              {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
+        </nav>
+
+        <AnimatePresence>
+          {mobileOpen && (
+            <motion.div
+              className="mobile-links"
+              id="mobile-navigation"
+              initial={reduced ? false : { opacity: 0, y: -8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={reduced ? undefined : { opacity: 0, y: -6, scale: 0.98 }}
+              transition={{ duration: reduced ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {nav.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  aria-current={active === item.id ? "location" : undefined}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {item.label}
+                  <ArrowUpRight size={16} />
+                </a>
+              ))}
             </motion.div>
           )}
         </AnimatePresence>
       </header>
+
+      <dialog
+        ref={palette}
+        className="palette"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) e.currentTarget.close();
+        }}
+        aria-label="Quick navigation"
+      >
+        <div className="palette-search">
+          <Search size={21} />
+          <input
+            autoFocus
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setPaletteIndex(0);
+            }}
+            onKeyDown={onPaletteKeyDown}
+            placeholder="Jump to a section…"
+            aria-label="Search sections"
+          />
+          <button
+            type="button"
+            className="icon-button"
+            aria-label="Close navigation"
+            onClick={() => palette.current?.close()}
+          >
+            <X size={19} />
+          </button>
+        </div>
+        <div className="palette-list">
+          {filteredNav.map((item, idx) => (
+            <a
+              href={`#${item.id}`}
+              key={item.id}
+              className={idx === paletteIndex ? "palette-active" : undefined}
+              onMouseEnter={() => setPaletteIndex(idx)}
+              onClick={() => palette.current?.close()}
+            >
+              {item.label}
+              <ArrowUpRight size={18} />
+            </a>
+          ))}
+          {!filteredNav.length && <p className="muted">No matching sections.</p>}
+        </div>
+        <div className="palette-footer" aria-hidden="true">
+          <span>
+            <kbd>↑</kbd> <kbd>↓</kbd> navigate · <kbd>Enter</kbd> jump
+          </span>
+          <span>
+            <kbd>Esc</kbd> close
+          </span>
+        </div>
+      </dialog>
     </>
   );
 }
