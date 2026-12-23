@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ArrowUpRight, Briefcase, Menu, X } from "lucide-react";
 import { AETHER_CONFIG, type AetherThemeMode } from "@/data/aether-config";
@@ -20,12 +19,11 @@ export default function AetherNavigation({
 }: AetherNavigationProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { setMode } = usePortfolioMode();
-  const router = useRouter();
 
   const openRecruiterView = () => {
     setMode("recruiter");
     setMobileOpen(false);
-    router.push("/");
+    window.scrollTo({ top: 0 });
   };
 
   return (

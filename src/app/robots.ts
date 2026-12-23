@@ -6,7 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: "/design-preview",
       },
     ],
     sitemap: "https://dineshportfolio-eta.vercel.app/sitemap.xml",

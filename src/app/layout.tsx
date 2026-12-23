@@ -5,11 +5,20 @@ import { PortfolioModeProvider } from "@/components/PortfolioModeProvider";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://dineshportfolio-eta.vercel.app"),
-  title: "DINESH — Beyond the Algorithm | AI/ML & Full Stack Developer",
-  description: "Explore Dinesh S's AI, machine learning, data science and full-stack development projects.",
+  title: "Dinesh S | AI/ML & Full Stack Developer",
+  description:
+    "Explore Dinesh S's interactive engineering portfolio featuring artificial intelligence, machine learning, full-stack development, and the AETHER Protocol experience.",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
-    title: "Dinesh S — AI/ML & Full Stack Developer",
-    description: "Selected work across intelligent systems and full-stack engineering.",
+    title: "Dinesh S | AI/ML & Full Stack Developer",
+    description:
+      "Explore Dinesh S's interactive engineering portfolio featuring artificial intelligence, machine learning, full-stack development, and the AETHER Protocol experience.",
     type: "website",
     url: "/",
     images: ["/assets/profile-v2.webp"],

@@ -2,7 +2,6 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import { useAetherTheme } from "@/hooks/useAetherTheme";
 import { useAetherAudio } from "@/hooks/useAetherAudio";
 import { usePortfolioMode } from "@/components/PortfolioModeProvider";
@@ -28,7 +27,6 @@ export default function AetherExperience() {
   const { armorMode, setArmorMode, pulseCount, triggerPulse } = useAetherTheme();
   const { soundEnabled, toggleSound, playTone } = useAetherAudio();
   const { setMode } = usePortfolioMode();
-  const router = useRouter();
   const [showInit, setShowInit] = useState(false);
   const [selectedProjectId, setSelectedProjectId] = useState("bus");
 
@@ -118,7 +116,7 @@ export default function AetherExperience() {
           break;
         case "activate-recruiter":
           setMode("recruiter");
-          router.push("/");
+          window.scrollTo({ top: 0 });
           break;
         case "open-github":
           window.open(AETHER_CONFIG.links.github, "_blank", "noopener,noreferrer");
@@ -133,7 +131,7 @@ export default function AetherExperience() {
           break;
       }
     },
-    [handleArmorChange, router, setMode]
+    [handleArmorChange, setMode]
   );
 
   return (

@@ -2,7 +2,6 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { ArrowUpRight, Briefcase } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
@@ -31,7 +30,6 @@ export default function AetherHero({
 }: AetherHeroProps) {
   const reduced = useReducedMotion();
   const { setMode } = usePortfolioMode();
-  const router = useRouter();
   const stageRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -43,7 +41,7 @@ export default function AetherHero({
 
   const openRecruiter = () => {
     setMode("recruiter");
-    router.push("/");
+    window.scrollTo({ top: 0 });
   };
 
   const enter = (delay: number) =>

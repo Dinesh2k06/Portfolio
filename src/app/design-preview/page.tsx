@@ -1,5 +1,5 @@
-import AetherExperience from "@/components/aether/AetherExperience";
+import { permanentRedirect } from "next/navigation";
 
 export default function DesignPreviewPage() {
-  return <AetherExperience />;
+  permanentRedirect("/");
 }
