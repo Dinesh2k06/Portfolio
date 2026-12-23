@@ -1,0 +1,663 @@
+.aetherRoot {
+  --a-bg: #F5F8FC;
+  --a-surface: #E8EDF2;
+  --a-metal: #C4CDD8;
+  --a-fg: #142337;
+  --a-muted: #465870;
+  --a-accent: #00D9FF;
+  --a-accent-2: #0066FF;
+  --a-contrast: #182433;
+  --a-highlight: #FFFFFF;
+  --a-border: rgba(20, 35, 55, 0.14);
+  --a-border-strong: rgba(0, 102, 255, 0.32);
+  --a-text-grad: linear-gradient(110deg, #142337 0%, #4A6484 30%, #0066FF 55%, #00B8E6 80%, #142337 100%);
+  --a-chrome: linear-gradient(135deg, #FFFFFF 0%, #E8EDF2 48%, #C4CDD8 100%);
+  --a-glow: rgba(0, 217, 255, 0.24);
+  --a-shadow: 0 24px 70px rgba(20, 35, 55, 0.10);
+  --a-nav: rgba(245, 248, 252, 0.82);
+
+  min-height: 100svh;
+  background-color: var(--a-bg);
+  color: var(--a-fg);
+  position: relative;
+  overflow-x: clip;
+  transition: background-color 0.7s cubic-bezier(0.22, 1, 0.36, 1), color 0.7s ease;
+}
+
+.aetherRoot[data-armor="classic"] {
+  --a-bg: #080809;
+  --a-surface: #151012;
+  --a-metal: #8C111B;
+  --a-fg: #FFF2CE;
+  --a-muted: #B8A9A1;
+  --a-accent: #FFCF57;
+  --a-accent-2: #E32636;
+  --a-contrast: #241619;
+  --a-highlight: #D4AF37;
+  --a-border: rgba(212, 175, 55, 0.20);
+  --a-border-strong: rgba(255, 207, 87, 0.42);
+  --a-text-grad: linear-gradient(110deg, #FFF2CE 0%, #D4AF37 32%, #FFCF57 52%, #E32636 78%, #FFF2CE 100%);
+  --a-chrome: linear-gradient(135deg, #251518 0%, #151012 52%, #3A0E14 100%);
+  --a-glow: rgba(255, 207, 87, 0.22);
+  --a-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+  --a-nav: rgba(8, 8, 9, 0.84);
+}
+
+/* Ambient architectural atmosphere */
+.aetherBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 42%, var(--a-glow), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 85% 15%, color-mix(in srgb, var(--a-accent-2) 12%, transparent), transparent 65%);
+  transition: background 0.75s ease;
+}
+
+.aetherGrid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--a-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--a-border) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 68% 60% at 50% 48%, black 15%, transparent 80%);
+  opacity: 0.55;
+}
+
+/* Initialization sequence */
+.initOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  background: var(--a-bg);
+  color: var(--a-fg);
+  padding: 24px;
+}
+
+.initContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.initRingStage {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+}
+
+.initRingOuter {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--a-border-strong);
+  border-top-color: var(--a-accent);
+  animation: aetherSpin 1.1s linear infinite;
+}
+
+.initRingInner {
+  position: absolute;
+  inset: 16px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--a-accent-2);
+  animation: aetherSpinReverse 1.6s linear infinite;
+}
+
+.initCoreDot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--a-highlight), var(--a-accent));
+  box-shadow: 0 0 28px var(--a-accent);
+}
+
+.initLabel {
+  font: 700 12px/1.4 var(--mono);
+  letter-spacing: 0.24em;
+  color: var(--a-fg);
+}
+
+.initSkip {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--a-border-strong);
+  background: var(--a-surface);
+  color: var(--a-muted);
+  font: 600 11px var(--mono);
+  letter-spacing: 0.08em;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.initSkip:hover {
+  color: var(--a-fg);
+  border-color: var(--a-accent);
+}
+
+@keyframes aetherSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aetherSpinReverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* Futuristic Navigation */
+.aetherHeader {
+  position: fixed;
+  top: 14px;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  padding: 0 24px;
+}
+
+.aetherNav {
+  max-width: 1240px;
+  margin: 0 auto;
+  min-height: 62px;
+  padding: 8px 14px 8px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--a-border);
+  background: var(--a-nav);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--a-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  transition: border-color 0.6s ease, background-color 0.6s ease, box-shadow 0.6s ease;
+}
+
+.aetherBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 800 14px/1 var(--mono);
+  letter-spacing: 0.16em;
+  color: var(--a-fg);
+  white-space: nowrap;
+}
+
+.aetherBrandGlyph {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--a-highlight) 10%, var(--a-accent) 60%, var(--a-accent-2));
+  box-shadow: 0 0 14px var(--a-accent);
+  transition: background 0.6s ease, box-shadow 0.6s ease;
+}
+
+.aetherLinks {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.aetherLinks a {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font: 600 12px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--a-muted);
+  transition: color 0.2s, background-color 0.2s;
+  white-space: nowrap;
+}
+
+.aetherLinks a:hover {
+  color: var(--a-fg);
+  background: color-mix(in srgb, var(--a-accent) 12%, transparent);
+}
+
+.aetherNavActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Armor Theme Switch */
+.armorSwitch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid var(--a-border-strong);
+  background: var(--a-surface);
+  gap: 3px;
+  transition: background-color 0.6s ease, border-color 0.6s ease;
+}
+
+.armorBtn {
+  border: 0;
+  background: transparent;
+  color: var(--a-muted);
+  font: 600 11px/1 var(--mono);
+  letter-spacing: 0.06em;
+  padding: 7px 11px;
+  border-radius: 7px;
+  white-space: nowrap;
+  transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.armorBtn:hover {
+  color: var(--a-fg);
+}
+
+.armorBtnActive {
+  background: var(--a-contrast);
+  color: var(--a-highlight);
+  box-shadow: 0 2px 10px var(--a-glow);
+}
+
+.aetherRoot[data-armor="classic"] .armorBtnActive {
+  background: linear-gradient(120deg, #8C111B, #E32636);
+  color: #FFF2CE;
+}
+
+.aetherRecruiterBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 13px;
+  border-radius: 9px;
+  border: 1px solid var(--a-border-strong);
+  background: var(--a-chrome);
+  color: var(--a-fg);
+  font: 700 11px/1 var(--mono);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transition: transform 0.2s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.aetherRecruiterBtn:hover {
+  transform: translateY(-1px);
+  border-color: var(--a-accent);
+  box-shadow: 0 6px 18px var(--a-glow);
+}
+
+.aetherMobileToggle {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  border: 1px solid var(--a-border);
+  background: var(--a-surface);
+  color: var(--a-fg);
+  align-items: center;
+  justify-content: center;
+}
+
+.aetherMobileDrawer {
+  max-width: 1240px;
+  margin: 8px auto 0;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--a-border-strong);
+  background: var(--a-nav);
+  backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.aetherMobileLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.aetherMobileLinks a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 10px;
+  border-radius: 8px;
+  font: 600 13px var(--mono);
+  color: var(--a-muted);
+}
+
+.aetherMobileLinks a:hover {
+  color: var(--a-fg);
+  background: color-mix(in srgb, var(--a-accent) 10%, transparent);
+}
+
+/* Central Immersive Hero Composition */
+.aetherHero {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  padding: 104px 24px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.aetherTopStrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.aetherProtocolTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--a-border-strong);
+  background: var(--a-surface);
+  font: 700 10.5px/1 var(--mono);
+  letter-spacing: 0.14em;
+  color: var(--a-fg);
+  transition: background-color 0.6s ease, border-color 0.6s ease;
+}
+
+.aetherPulseDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--a-accent);
+  box-shadow: 0 0 12px var(--a-accent);
+}
+
+.aetherOperatorPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 13px 5px 5px;
+  border-radius: 999px;
+  border: 1px solid var(--a-border);
+  background: var(--a-surface);
+  transition: background-color 0.6s ease, border-color 0.6s ease;
+}
+
+.aetherOperatorAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid var(--a-accent);
+  flex-shrink: 0;
+}
+
+.aetherOperatorAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.aetherOperatorText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.aetherOperatorText strong {
+  font: 700 11px var(--font);
+  color: var(--a-fg);
+}
+
+.aetherOperatorText small {
+  font: 600 9.5px var(--mono);
+  color: var(--a-muted);
+}
+
+/* Central Sculpture + Oversized Typography Stage */
+.aetherCenterStage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(390px, 56vh, 560px);
+  margin-block: 8px;
+}
+
+.energyCoreWrap {
+  position: relative;
+  width: min(86vw, 520px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.energyCoreCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.energyCoreFallback {
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--a-border-strong);
+  background: radial-gradient(circle, var(--a-glow) 0%, transparent 68%);
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.energyCoreFallback::after {
+  content: "";
+  width: 44%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.5px solid var(--a-accent);
+  box-shadow: 0 0 40px var(--a-glow);
+}
+
+.aetherOverlayCopy {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+  margin-top: -12px;
+}
+
+.aetherHeadline {
+  margin: 0;
+  font-size: clamp(54px, 10.5vw, 146px);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  font-weight: 900;
+  background: var(--a-text-grad);
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 12px 32px var(--a-glow));
+  animation: aetherTextSweep 8s ease-in-out infinite alternate;
+}
+
+@keyframes aetherTextSweep {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+.aetherRole {
+  font: 700 clamp(12px, 1.4vw, 15px)/1.4 var(--mono);
+  letter-spacing: 0.22em;
+  color: var(--a-fg);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--a-bg) 78%, transparent);
+  border: 1px solid var(--a-border);
+  backdrop-filter: blur(8px);
+}
+
+/* Bottom Action & Info Bar */
+.aetherBottomBar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--a-border);
+  flex-wrap: wrap;
+}
+
+.aetherStatement {
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.aetherStatement p {
+  margin: 0;
+  font-size: clamp(14.5px, 1.3vw, 16.5px);
+  line-height: 1.6;
+  color: var(--a-muted);
+}
+
+.aetherCtas {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.aetherBtnPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 10px;
+  border: 1px solid var(--a-accent);
+  background: linear-gradient(125deg, var(--a-accent-2), var(--a-accent));
+  color: #FFFFFF;
+  font: 700 13px var(--font);
+  box-shadow: 0 10px 28px var(--a-glow);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.aetherRoot[data-armor="classic"] .aetherBtnPrimary {
+  background: linear-gradient(125deg, #8C111B, #E32636);
+  border-color: #D4AF37;
+  color: #FFF2CE;
+}
+
+.aetherBtnPrimary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px var(--a-glow);
+}
+
+.aetherBtnSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 1px solid var(--a-border-strong);
+  background: var(--a-chrome);
+  color: var(--a-fg);
+  font: 700 13px var(--font);
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.aetherBtnSecondary:hover {
+  transform: translateY(-2px);
+  border-color: var(--a-accent);
+}
+
+.aetherMetaRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  font: 600 11px/1.4 var(--mono);
+  color: var(--a-muted);
+}
+
+.aetherHint {
+  font-size: 10.5px;
+  color: var(--a-accent-2);
+}
+
+.aetherRoot[data-armor="classic"] .aetherHint {
+  color: var(--a-accent);
+}
+
+@media (max-width: 960px) {
+  .aetherLinks {
+    display: none;
+  }
+  .aetherMobileToggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .aetherHeader {
+    top: 10px;
+    padding: 0 14px;
+  }
+  .aetherNav {
+    padding: 8px 12px;
+  }
+  .armorSwitch,
+  .aetherRecruiterBtn {
+    display: none;
+  }
+  .aetherHero {
+    padding: 92px 16px 28px;
+  }
+  .energyCoreWrap {
+    width: min(92vw, 350px);
+  }
+  .aetherHeadline {
+    font-size: clamp(44px, 14vw, 68px);
+  }
+  .aetherRole {
+    letter-spacing: 0.12em;
+    font-size: 11px;
+  }
+  .aetherMetaRight {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .initRingOuter,
+  .initRingInner,
+  .aetherHeadline {
+    animation: none !important;
+  }
+  .aetherRoot,
+  .aetherHeader,
+  .aetherNav,
+  .armorBtn {
+    transition-duration: 0.01ms !important;
+  }
+}
