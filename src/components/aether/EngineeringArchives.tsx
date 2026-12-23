@@ -7,8 +7,18 @@ import ProjectSelector from "./ProjectSelector";
 import ProjectVisualizationStage from "./ProjectVisualizationStage";
 import styles from "@/app/design-preview/preview.module.css";
 
-export default function EngineeringArchives({ armorMode }: { armorMode: AetherThemeMode }) {
-  const [selectedId, setSelectedId] = useState<string>(projects[0].id);
+export default function EngineeringArchives({
+  armorMode,
+  selectedId: controlledId,
+  onSelectProject,
+}: {
+  armorMode: AetherThemeMode;
+  selectedId?: string;
+  onSelectProject?: (id: string) => void;
+}) {
+  const [internalId, setInternalId] = useState<string>(projects[0].id);
+  const selectedId = controlledId ?? internalId;
+  const handleSelect = onSelectProject ?? setInternalId;
   const selectedIndex = Math.max(
     0,
     projects.findIndex((p) => p.id === selectedId)
@@ -44,7 +54,7 @@ export default function EngineeringArchives({ armorMode }: { armorMode: AetherTh
           <ProjectSelector
             projects={projects}
             selectedId={selectedProject.id}
-            onSelect={setSelectedId}
+            onSelect={handleSelect}
           />
           <ProjectVisualizationStage
             project={selectedProject}

@@ -1747,3 +1747,473 @@
     display: flex;
   }
 }
+
+
+/* Phase 4 AETHER Assistant & Command Palette */
+.assistantLauncher {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 80;
+  max-width: calc(100vw - 28px);
+}
+
+.launcherGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.launcherPaletteBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--a-border-strong);
+  background: var(--a-nav);
+  backdrop-filter: blur(14px);
+  color: var(--aether-text);
+  font: 700 11px var(--mono);
+  box-shadow: var(--a-shadow);
+}
+
+.launcherMainBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--aether-accent);
+  background: var(--a-chrome);
+  color: var(--aether-text);
+  font: 700 12px var(--mono);
+  box-shadow: 0 10px 28px var(--aether-glow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.launcherMainBtn:hover,
+.launcherPaletteBtn:hover {
+  transform: translateY(-2px);
+}
+
+.assistantPanel {
+  width: min(410px, calc(100vw - 28px));
+  max-height: min(600px, calc(100svh - 44px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  border: 1px solid var(--a-border-strong);
+  background: var(--aether-surface);
+  box-shadow: var(--a-shadow);
+  overflow: hidden;
+}
+
+.assistantHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--aether-border);
+  background: var(--a-chrome);
+}
+
+.assistantIdentity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.assistantIdentity strong {
+  display: block;
+  font: 800 11.5px var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--aether-text);
+}
+
+.assistantIdentity small {
+  display: block;
+  font: 600 10px var(--mono);
+  color: var(--aether-text-muted);
+}
+
+.assistantWinBtns {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.assistantIconBtn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--aether-border);
+  background: var(--aether-bg);
+  color: var(--aether-text-muted);
+  display: grid;
+  place-items: center;
+}
+
+.assistantIconBtn:hover {
+  color: var(--aether-text);
+  border-color: var(--aether-accent);
+}
+
+.orbWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.orbRing {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--aether-accent);
+  display: grid;
+  place-items: center;
+  position: relative;
+  animation: orbBreathe 3s ease-in-out infinite;
+}
+
+.orbCore {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin-left: 7px;
+  background: radial-gradient(circle, var(--aether-metal-highlight), var(--aether-accent));
+  box-shadow: 0 0 12px var(--aether-accent);
+  display: grid;
+  place-items: center;
+}
+
+.orbWrap[data-orb-state="processing"] .orbRing {
+  border-top-color: transparent;
+  animation: aetherSpin 0.8s linear infinite;
+}
+
+.orbWrap[data-orb-state="speaking"] .orbCore {
+  animation: orbSpeak 0.45s ease-in-out infinite alternate;
+}
+
+.orbBars {
+  display: flex;
+  gap: 1.5px;
+  align-items: center;
+}
+
+.orbBars span {
+  width: 2px;
+  height: 8px;
+  background: var(--aether-bg);
+  border-radius: 2px;
+  animation: orbBar 0.5s ease-in-out infinite alternate;
+}
+
+.orbStatusText {
+  font: 700 9px var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--aether-accent-secondary);
+}
+
+.aetherRoot[data-armor="classic"] .orbStatusText {
+  color: var(--aether-accent);
+}
+
+@keyframes orbBreathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+@keyframes orbSpeak {
+  from { transform: scale(0.88); }
+  to { transform: scale(1.18); }
+}
+
+@keyframes orbBar {
+  from { height: 4px; }
+  to { height: 10px; }
+}
+
+.voiceBar {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--aether-border);
+  background: var(--aether-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.voiceBtnGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.voiceIconBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--aether-border);
+  background: var(--aether-surface);
+  color: var(--aether-text-muted);
+  font: 600 10.5px var(--mono);
+}
+
+.voiceBtnActive,
+.voiceIconBtn:hover {
+  border-color: var(--aether-accent);
+  color: var(--aether-text);
+}
+
+.voiceUnavailableTag {
+  font: 600 10.5px var(--mono);
+  color: var(--aether-text-muted);
+}
+
+.voiceErrorMsg {
+  margin: 0;
+  font-size: 11px;
+  color: var(--aether-accent-secondary);
+}
+
+.aetherRoot[data-armor="classic"] .voiceErrorMsg {
+  color: var(--aether-accent);
+}
+
+.assistantBody {
+  flex: 1;
+  min-height: 180px;
+  max-height: 290px;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.assistantMsgUser,
+.assistantMsgBot {
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  max-width: 92%;
+}
+
+.assistantMsgUser {
+  align-self: flex-end;
+  background: var(--aether-accent-secondary);
+  color: #FFFFFF;
+}
+
+.aetherRoot[data-armor="classic"] .assistantMsgUser {
+  background: #8C111B;
+  color: #FFF2CE;
+}
+
+.assistantMsgBot {
+  align-self: flex-start;
+  background: var(--aether-bg);
+  border: 1px solid var(--aether-border);
+  color: var(--aether-text);
+}
+
+.assistantMsgUser p,
+.assistantMsgBot p {
+  margin: 0;
+}
+
+.assistantActionBtn {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--aether-accent);
+  background: var(--aether-surface);
+  color: var(--aether-text);
+  font: 700 11px var(--mono);
+}
+
+.assistantFollowUps {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.assistantFollowUps button,
+.assistantSuggestions button {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--aether-border);
+  background: var(--aether-surface);
+  color: var(--aether-text-muted);
+  font: 600 10.5px var(--font);
+}
+
+.assistantFollowUps button:hover,
+.assistantSuggestions button:hover {
+  border-color: var(--aether-accent);
+  color: var(--aether-text);
+}
+
+.assistantSuggestions {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 14px;
+  border-top: 1px solid var(--aether-border);
+  background: var(--aether-bg);
+}
+
+.assistantSuggestions button {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.assistantForm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--aether-border);
+  background: var(--aether-surface);
+}
+
+.assistantForm input {
+  flex: 1;
+  min-width: 0;
+  background: var(--aether-bg);
+  border: 1px solid var(--aether-border);
+  border-radius: 9px;
+  padding: 9px 11px;
+  color: var(--aether-text);
+  font-size: 13px;
+}
+
+.assistantSendBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--aether-accent);
+  background: var(--aether-accent-secondary);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.aetherRoot[data-armor="classic"] .assistantSendBtn {
+  background: #8C111B;
+  color: #FFF2CE;
+}
+
+/* AETHER Command Palette */
+.aetherPalette {
+  padding: 0;
+  border-radius: 18px;
+  border: 1px solid var(--a-border-strong);
+  background: var(--aether-surface);
+  color: var(--aether-text);
+  box-shadow: var(--a-shadow);
+  width: min(500px, calc(100vw - 26px));
+  margin: 14vh auto auto;
+}
+
+.aetherPalette::backdrop {
+  background: rgba(8, 8, 9, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.paletteSearch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-bottom: 1px solid var(--aether-border);
+  color: var(--aether-text-muted);
+}
+
+.paletteSearch input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--aether-text);
+  outline: none;
+  font-size: 14px;
+}
+
+.paletteList {
+  padding: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.paletteItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  color: var(--aether-text);
+}
+
+.paletteItem strong {
+  display: block;
+  font-size: 13px;
+}
+
+.paletteItem small {
+  display: block;
+  font-size: 11px;
+  color: var(--aether-text-muted);
+}
+
+.paletteItemActive,
+.paletteItem:hover {
+  background: var(--aether-bg);
+  outline: 1px solid var(--aether-accent);
+}
+
+.paletteEmpty {
+  margin: 0;
+  padding: 14px;
+  font-size: 13px;
+  color: var(--aether-text-muted);
+}
+
+.paletteFoot {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-top: 1px solid var(--aether-border);
+  font: 600 10.5px var(--mono);
+  color: var(--aether-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbRing,
+  .orbCore,
+  .orbBars span {
+    animation: none !important;
+  }
+}

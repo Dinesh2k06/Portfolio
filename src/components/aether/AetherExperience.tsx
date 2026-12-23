@@ -1,19 +1,29 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useAetherTheme } from "@/hooks/useAetherTheme";
+import { useAetherAudio } from "@/hooks/useAetherAudio";
+import { usePortfolioMode } from "@/components/PortfolioModeProvider";
+import { AETHER_CONFIG } from "@/data/aether-config";
+import type { AetherActionId } from "@/lib/aether/aether-actions";
 import InitializationSequence from "./InitializationSequence";
 import AetherNavigation from "./AetherNavigation";
 import AetherHero from "./AetherHero";
 import EngineeringArchives from "./EngineeringArchives";
 import IntelligenceNetwork from "./IntelligenceNetwork";
+import AetherAssistant from "./AetherAssistant";
 import styles from "@/app/design-preview/preview.module.css";
 
 const INIT_SESSION_KEY = "aether-init-seen";
 
 export default function AetherExperience() {
   const { armorMode, setArmorMode, pulseCount, triggerPulse } = useAetherTheme();
+  const { soundEnabled, toggleSound, playTone } = useAetherAudio();
+  const { setMode } = usePortfolioMode();
+  const router = useRouter();
   const [showInit, setShowInit] = useState(false);
+  const [selectedProjectId, setSelectedProjectId] = useState("bus");
 
   useEffect(() => {
     try {
@@ -36,6 +46,74 @@ export default function AetherExperience() {
     }
   }, []);
 
+  const handleArmorChange = useCallback(
+    (next: "superior" | "classic") => {
+      setArmorMode(next);
+      playTone("theme");
+    },
+    [playTone, setArmorMode]
+  );
+
+  const scrollToId = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const executeAction = useCallback(
+    (actionId: AetherActionId) => {
+      switch (actionId) {
+        case "open-projects":
+          scrollToId("aether-projects");
+          break;
+        case "show-bus":
+          setSelectedProjectId("bus");
+          scrollToId("aether-projects");
+          break;
+        case "show-jobshield":
+          setSelectedProjectId("job");
+          scrollToId("aether-projects");
+          break;
+        case "show-energy":
+          setSelectedProjectId("energy");
+          scrollToId("aether-projects");
+          break;
+        case "show-life-lens":
+          setSelectedProjectId("life");
+          scrollToId("aether-projects");
+          break;
+        case "show-sign-language":
+          setSelectedProjectId("sign");
+          scrollToId("aether-projects");
+          break;
+        case "open-intelligence":
+        case "launch-bus-sim":
+          scrollToId("aether-intelligence");
+          break;
+        case "activate-superior":
+          handleArmorChange("superior");
+          break;
+        case "activate-classic":
+          handleArmorChange("classic");
+          break;
+        case "activate-recruiter":
+          setMode("recruiter");
+          router.push("/");
+          break;
+        case "open-github":
+          window.open(AETHER_CONFIG.links.github, "_blank", "noopener,noreferrer");
+          break;
+        case "open-linkedin":
+          window.open(AETHER_CONFIG.links.linkedin, "_blank", "noopener,noreferrer");
+          break;
+        case "open-leetcode":
+          window.open(AETHER_CONFIG.links.leetcode, "_blank", "noopener,noreferrer");
+          break;
+        default:
+          break;
+      }
+    },
+    [handleArmorChange, router, setMode]
+  );
+
   return (
     <div className={styles.aetherRoot} data-armor={armorMode}>
       <div className={styles.aetherBackdrop} aria-hidden="true" />
@@ -43,7 +121,7 @@ export default function AetherExperience() {
 
       <InitializationSequence visible={showInit} onComplete={handleInitComplete} />
 
-      <AetherNavigation armorMode={armorMode} onArmorChange={setArmorMode} />
+      <AetherNavigation armorMode={armorMode} onArmorChange={handleArmorChange} />
 
       <main>
         <AetherHero
@@ -51,9 +129,20 @@ export default function AetherExperience() {
           pulseCount={pulseCount}
           onCoreClick={triggerPulse}
         />
-        <EngineeringArchives armorMode={armorMode} />
+        <EngineeringArchives
+          armorMode={armorMode}
+          selectedId={selectedProjectId}
+          onSelectProject={setSelectedProjectId}
+        />
         <IntelligenceNetwork />
       </main>
+
+      <AetherAssistant
+        soundEnabled={soundEnabled}
+        onToggleSound={toggleSound}
+        onPlayTone={playTone}
+        onExecuteAction={executeAction}
+      />
     </div>
   );
 }
