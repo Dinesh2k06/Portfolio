@@ -1,11 +1,9 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import TechnologyCore from "./TechnologyCore";
 import EcosystemExplorer from "./EcosystemExplorer";
+import AetherAILab from "./AetherAILab";
 import styles from "@/app/design-preview/preview.module.css";
-
-const AetherAILab = dynamic(() => import("./AetherAILab"), { ssr: false });
 
 export default function IntelligenceNetwork() {
   return (

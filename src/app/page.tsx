@@ -1,22 +1,12 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Header from "@/components/Header";
 import RecruiterView from "@/components/RecruiterView";
+import AetherExperience from "@/components/aether/AetherExperience";
 import { usePortfolioMode } from "@/components/PortfolioModeProvider";
 import { PROFILE } from "@/data/portfolio-profile";
 import { ArrowUp, ArrowUpRight, Code } from "lucide-react";
 import { Github, Linkedin } from "@/components/Icons";
-
-const AetherExperience = dynamic(() => import("@/components/aether/AetherExperience"), {
-  loading: () => (
-    <div style={{ minHeight: "100svh", display: "grid", placeItems: "center" }}>
-      <span style={{ fontFamily: "var(--mono)", fontSize: 12, opacity: 0.7 }}>
-        Initializing AETHER…
-      </span>
-    </div>
-  ),
-});
 
 export default function Home() {
   const { mode } = usePortfolioMode();
