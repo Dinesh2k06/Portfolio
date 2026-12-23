@@ -1,23 +1,42 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
-import { ArrowUpRight, Command, Menu, Moon, Search, Sun, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Briefcase,
+  Command,
+  Menu,
+  Moon,
+  Search,
+  Sparkles,
+  Sun,
+  X,
+} from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useTheme } from "./ThemeProvider";
+import { usePortfolioMode } from "./PortfolioModeProvider";
 
-const nav = [
+const experienceNav = [
   { id: "home", label: "Home" },
-  { id: "projects", label: "Work" },
-  { id: "about", label: "About" },
+  { id: "projects", label: "Exhibits" },
+  { id: "playground", label: "Intelligence" },
   { id: "skills", label: "Lab" },
-  { id: "playground", label: "Playground" },
+  { id: "about", label: "Journey" },
+  { id: "activity", label: "Telemetry" },
+  { id: "contact", label: "Contact" },
+];
+
+const recruiterNav = [
+  { id: "recruiter-overview", label: "Overview" },
+  { id: "recruiter-projects", label: "Projects" },
+  { id: "recruiter-skills", label: "Skills" },
   { id: "activity", label: "Activity" },
-  { id: "terminal", label: "Terminal" },
   { id: "contact", label: "Contact" },
 ];
 
 export default function Header() {
   const { theme, toggleTheme } = useTheme();
+  const { mode, setMode } = usePortfolioMode();
   const reduced = useReducedMotion();
   const [active, setActive] = useState("home");
   const [scrolled, setScrolled] = useState(false);
@@ -27,9 +46,11 @@ export default function Header() {
   const palette = useRef<HTMLDialogElement>(null);
   const bar = useRef<HTMLDivElement>(null);
 
+  const nav = mode === "experience" ? experienceNav : recruiterNav;
+
   const filteredNav = useMemo(
     () => nav.filter((item) => item.label.toLowerCase().includes(query.toLowerCase())),
-    [query]
+    [nav, query]
   );
 
   useEffect(() => {
@@ -45,7 +66,7 @@ export default function Header() {
       const section = [...nav]
         .reverse()
         .find(({ id }) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= 145);
-      setActive(section?.id ?? "home");
+      setActive(section?.id ?? nav[0].id);
     };
     const scroll = () => {
       if (!frame) frame = requestAnimationFrame(readScroll);
@@ -58,7 +79,7 @@ export default function Header() {
       window.removeEventListener("resize", scroll);
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [nav]);
 
   useEffect(() => {
     const keys = (event: KeyboardEvent) => {
@@ -102,16 +123,22 @@ export default function Header() {
     }
   };
 
+  const switchMode = (nextMode: "experience" | "recruiter") => {
+    setMode(nextMode);
+    setMobileOpen(false);
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  };
+
   return (
     <>
       <div className="scroll-progress" ref={bar} aria-hidden="true" />
-      <a className="skip-link" href="#projects">
-        Skip to work
+      <a className="skip-link" href={`#${nav[1]?.id ?? "projects"}`}>
+        Skip to content
       </a>
       <header className="header">
         <nav className={`nav-shell${scrolled ? " scrolled" : ""}`} aria-label="Main navigation">
           <a
-            href="#home"
+            href={`#${nav[0].id}`}
             className="wordmark"
             onClick={() => setMobileOpen(false)}
             aria-label="Dinesh home"
@@ -151,6 +178,29 @@ export default function Header() {
           </div>
 
           <div className="nav-actions">
+            <div className="mode-switch" role="group" aria-label="Portfolio exploration mode">
+              <button
+                type="button"
+                aria-pressed={mode === "experience"}
+                className={mode === "experience" ? "mode-btn active" : "mode-btn"}
+                onClick={() => switchMode("experience")}
+                title="Immersive Experience Mode"
+              >
+                <Sparkles size={13} />
+                <span>Experience</span>
+              </button>
+              <button
+                type="button"
+                aria-pressed={mode === "recruiter"}
+                className={mode === "recruiter" ? "mode-btn active" : "mode-btn"}
+                onClick={() => switchMode("recruiter")}
+                title="Fast Recruiter Mode"
+              >
+                <Briefcase size={13} />
+                <span>Recruiter</span>
+              </button>
+            </div>
+
             <button
               type="button"
               className="icon-button command-trigger"
@@ -170,9 +220,6 @@ export default function Header() {
             >
               {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
             </button>
-            <a className="nav-contact" href="#contact">
-              Let’s talk <ArrowUpRight size={15} />
-            </a>
             <button
               type="button"
               className="icon-button mobile-menu"
@@ -196,6 +243,24 @@ export default function Header() {
               exit={reduced ? undefined : { opacity: 0, y: -6, scale: 0.98 }}
               transition={{ duration: reduced ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
             >
+              <div className="mobile-mode-row" role="group" aria-label="Switch mode">
+                <button
+                  type="button"
+                  aria-pressed={mode === "experience"}
+                  className={mode === "experience" ? "mode-btn active" : "mode-btn"}
+                  onClick={() => switchMode("experience")}
+                >
+                  <Sparkles size={13} /> Experience Mode
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={mode === "recruiter"}
+                  className={mode === "recruiter" ? "mode-btn active" : "mode-btn"}
+                  onClick={() => switchMode("recruiter")}
+                >
+                  <Briefcase size={13} /> Recruiter Mode
+                </button>
+              </div>
               {nav.map((item) => (
                 <a
                   key={item.id}

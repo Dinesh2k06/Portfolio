@@ -20,7 +20,10 @@ import StatsDashboard from "@/components/StatsDashboard";
 import DeveloperTerminal from "@/components/DeveloperTerminal";
 import EngineeringLab from "@/components/EngineeringLab";
 import EngineeringJourney from "@/components/EngineeringJourney";
+import RecruiterView from "@/components/RecruiterView";
 import { Github, Linkedin } from "@/components/Icons";
+import { usePortfolioMode } from "@/components/PortfolioModeProvider";
+import { PROFILE } from "@/data/portfolio-profile";
 import {
   CursorSpotlight,
   MagneticButton,
@@ -29,10 +32,10 @@ import {
   StaggerItem,
 } from "@/components/MotionPrimitives";
 
-const AIPlayground = dynamic(() => import("@/components/AIPlayground"), {
+const IntelligenceCanvas = dynamic(() => import("@/components/IntelligenceCanvas"), {
   ssr: false,
   loading: () => (
-    <div className="surface playground-shell" aria-busy="true">
+    <div className="surface intel-canvas-card" aria-busy="true">
       <div className="skeleton-stack">
         <span className="skeleton-line" />
         <span className="skeleton-line short" />
@@ -45,6 +48,7 @@ const approachSteps = ["Understand", "Experiment", "Build", "Iterate"];
 
 export default function Home() {
   const reduced = useReducedMotion();
+  const { mode } = usePortfolioMode();
 
   function onContactMove(e: PointerEvent<HTMLDivElement>) {
     if (reduced || e.pointerType !== "mouse") return;
@@ -56,166 +60,157 @@ export default function Home() {
   return (
     <>
       <div className="noise-overlay" aria-hidden="true" />
-      <CursorSpotlight />
+      {mode === "experience" && <CursorSpotlight />}
       <Header />
       <main>
-        <Hero />
+        {mode === "recruiter" ? (
+          <RecruiterView />
+        ) : (
+          <>
+            <Hero />
 
-        <section className="section container" id="projects">
-          <Reveal>
-            <Projects />
-          </Reveal>
-        </section>
+            <section className="section container" id="projects">
+              <Reveal>
+                <Projects />
+              </Reveal>
+            </section>
 
-        <section className="section section-divider" id="about">
-          <div className="container">
-            <Reveal>
-              <p className="eyebrow section-label">
-                <span /> 02 / ABOUT &amp; JOURNEY
-              </p>
-              <h2 className="section-title">
-                Curious by nature.
-                <br />
-                <span className="gradient-text">Engineer by choice.</span>
-              </h2>
-            </Reveal>
-
-            <StaggerGroup className="about-grid">
-              <StaggerItem className="surface about-bio">
-                <div className="surface-icon">
-                  <Terminal size={22} />
-                </div>
-                <h3>From curiosity to creation.</h3>
-                <p>
-                  I’m Dinesh S, an AI/ML &amp; Full Stack Developer and third-year B.Tech Artificial
-                  Intelligence &amp; Data Science student. My focus is on building software that
-                  combines machine learning with useful, understandable user experiences.
-                </p>
-                <p>
-                  I like working through the whole process: understanding a problem, experimenting
-                  with data, building a model, creating an interface and making the pieces work
-                  together.
-                </p>
-                <div className="mini-code">
-                  <span>
-                    <span className="code-keyword">const</span> direction ={" "}
-                    <span className="code-string">&quot;learn → build → improve&quot;</span>;
-                  </span>
-                </div>
-              </StaggerItem>
-
-              <StaggerItem className="surface education-card">
-                <div className="surface-icon violet">
-                  <GraduationCap size={24} />
-                </div>
-                <span className="eyebrow">EDUCATION</span>
-                <h3>B.Tech — AI &amp; Data Science</h3>
-                <p>SNS College of Technology</p>
-                <div className="education-score">
-                  <span className="gradient-text">8.34</span>
-                  <span>
-                    CGPA
-                    <br />
-                    2024–2028 · Pursuing
-                  </span>
-                </div>
-              </StaggerItem>
-
-              <StaggerItem className="surface experience-card">
-                <div className="surface-icon cyan">
-                  <Briefcase size={22} />
-                </div>
-                <span className="eyebrow">EXPERIENCE</span>
-                <h3>Data &amp; Web Intern</h3>
-                <p>Ravenan Technologies · Jun–Jul 2025</p>
-                <p className="experience-description">
-                  Worked with product datasets, reporting, web data collection and automation.
-                </p>
-              </StaggerItem>
-
-              <StaggerItem className="surface approach-card">
-                <span className="surface-icon pink">
-                  <Workflow size={22} />
-                </span>
-                <h3>How I approach problems</h3>
-                <div className="approach-flow">
-                  {approachSteps.map((step, i) => (
-                    <div key={step} className="approach-step">
-                      <span>{step}</span>
-                      {i < approachSteps.length - 1 && <ArrowRight size={14} aria-hidden="true" />}
-                    </div>
-                  ))}
-                </div>
-              </StaggerItem>
-            </StaggerGroup>
-
-            <Reveal delay={0.08}>
-              <EngineeringJourney />
-            </Reveal>
-          </div>
-        </section>
-
-        <section className="section container" id="skills">
-          <Reveal>
-            <p className="eyebrow section-label">
-              <span /> 03 / ENGINEERING LAB
-            </p>
-            <h2 className="section-title">
-              Interactive <span className="gradient-text">Engineering Lab.</span>
-            </h2>
-            <p className="section-lead">
-              Explore the technologies across my stack, organized by domain. Select any node to
-              inspect its purpose, how I apply it, and its project connections.
-            </p>
-            <EngineeringLab />
-          </Reveal>
-        </section>
-
-        <section className="section section-divider" id="playground">
-          <div className="container">
-            <Reveal>
-              <p className="eyebrow section-label">
-                <span /> 04 / AI PLAYGROUND
-              </p>
-              <h2 className="section-title">
-                Interactive <span className="gradient-text">AI demonstrations.</span>
-              </h2>
-              <p className="section-lead">
-                Lightweight educational simulations using synthetic data to illustrate ETA logic,
-                classification boundaries, and linear regression trends.
-              </p>
-              <AIPlayground />
-            </Reveal>
-          </div>
-        </section>
-
-        <section className="section container" id="activity">
-          <Reveal>
-            <StatsDashboard />
-          </Reveal>
-        </section>
-
-        <section className="section section-divider" id="terminal">
-          <div className="container">
-            <Reveal>
-              <div className="section-heading">
-                <div>
+            <section className="section section-divider" id="playground">
+              <div className="container">
+                <Reveal>
                   <p className="eyebrow section-label">
-                    <span /> 06 / INTERACTIVE TERMINAL
+                    <span /> 02 / INTELLIGENCE CANVAS
                   </p>
                   <h2 className="section-title">
-                    Explore via <span className="gradient-text">CLI.</span>
+                    Beyond the <span className="gradient-text">Algorithm.</span>
                   </h2>
                   <p className="section-lead">
-                    A safe simulated command-line interface to inspect my background, projects,
-                    stack, and theme.
+                    An interactive generative particle field paired with educational ML simulations
+                    using synthetic data.
                   </p>
-                </div>
+                  <IntelligenceCanvas />
+                </Reveal>
               </div>
-              <DeveloperTerminal />
-            </Reveal>
-          </div>
-        </section>
+            </section>
+
+            <section className="section container" id="skills">
+              <Reveal>
+                <p className="eyebrow section-label">
+                  <span /> 03 / ENGINEERING LAB
+                </p>
+                <h2 className="section-title">
+                  Interactive <span className="gradient-text">Engineering Lab.</span>
+                </h2>
+                <p className="section-lead">
+                  Explore the technologies across my stack, organized by domain. Select any node to
+                  inspect its purpose, how I apply it, and its project connections.
+                </p>
+                <EngineeringLab />
+              </Reveal>
+            </section>
+
+            <section className="section section-divider" id="about">
+              <div className="container">
+                <Reveal>
+                  <p className="eyebrow section-label">
+                    <span /> 04 / ENGINEERING JOURNEY
+                  </p>
+                  <h2 className="section-title">
+                    Curious by nature.
+                    <br />
+                    <span className="gradient-text">Engineer by choice.</span>
+                  </h2>
+                </Reveal>
+
+                <StaggerGroup className="about-grid">
+                  <StaggerItem className="surface about-bio">
+                    <div className="surface-icon">
+                      <Terminal size={22} />
+                    </div>
+                    <h3>From curiosity to creation.</h3>
+                    <p>
+                      I’m {PROFILE.name}, an {PROFILE.title} and third-year B.Tech Artificial
+                      Intelligence &amp; Data Science student. My focus is on building software that
+                      combines machine learning with useful, understandable user experiences.
+                    </p>
+                    <p>
+                      I like working through the whole process: understanding a problem,
+                      experimenting with data, building a model, creating an interface and making
+                      the pieces work together.
+                    </p>
+                    <div className="mini-code">
+                      <span>
+                        <span className="code-keyword">const</span> direction ={" "}
+                        <span className="code-string">&quot;learn → build → improve&quot;</span>;
+                      </span>
+                    </div>
+                  </StaggerItem>
+
+                  <StaggerItem className="surface education-card">
+                    <div className="surface-icon violet">
+                      <GraduationCap size={24} />
+                    </div>
+                    <span className="eyebrow">EDUCATION</span>
+                    <h3>B.Tech — AI &amp; Data Science</h3>
+                    <p>{PROFILE.education.institution}</p>
+                    <div className="education-score">
+                      <span className="gradient-text">{PROFILE.education.cgpa}</span>
+                      <span>
+                        CGPA
+                        <br />
+                        {PROFILE.education.period}
+                      </span>
+                    </div>
+                  </StaggerItem>
+
+                  <StaggerItem className="surface experience-card">
+                    <div className="surface-icon cyan">
+                      <Briefcase size={22} />
+                    </div>
+                    <span className="eyebrow">EXPERIENCE</span>
+                    <h3>{PROFILE.experience.role}</h3>
+                    <p>
+                      {PROFILE.experience.organization} · {PROFILE.experience.period}
+                    </p>
+                    <p className="experience-description">{PROFILE.experience.summary}</p>
+                  </StaggerItem>
+
+                  <StaggerItem className="surface approach-card">
+                    <span className="surface-icon pink">
+                      <Workflow size={22} />
+                    </span>
+                    <h3>How I approach problems</h3>
+                    <div className="approach-flow">
+                      {approachSteps.map((step, i) => (
+                        <div key={step} className="approach-step">
+                          <span>{step}</span>
+                          {i < approachSteps.length - 1 && (
+                            <ArrowRight size={14} aria-hidden="true" />
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </StaggerItem>
+                </StaggerGroup>
+
+                <Reveal delay={0.08}>
+                  <EngineeringJourney />
+                </Reveal>
+              </div>
+            </section>
+
+            <section className="section container" id="activity">
+              <Reveal>
+                <StatsDashboard />
+              </Reveal>
+              <Reveal delay={0.08}>
+                <div className="telemetry-terminal-wrap" id="terminal">
+                  <DeveloperTerminal />
+                </div>
+              </Reveal>
+            </section>
+          </>
+        )}
 
         <section className="section container" id="contact">
           <Reveal>
@@ -224,7 +219,7 @@ export default function Home() {
               <div className="contact-spotlight" aria-hidden="true" />
               <div className="contact-copy">
                 <p className="eyebrow section-label">
-                  <span /> 07 / GET IN TOUCH
+                  <span /> {mode === "experience" ? "06 / GET IN TOUCH" : "CONTACT"}
                 </p>
                 <h2>
                   Let’s build something
@@ -239,7 +234,7 @@ export default function Home() {
                   <MagneticButton>
                     <a
                       className="button button-primary"
-                      href="https://linkedin.com/in/dinesh--s"
+                      href={PROFILE.links.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -249,7 +244,7 @@ export default function Home() {
                   <MagneticButton strength={0.18}>
                     <a
                       className="button button-secondary"
-                      href="https://github.com/Dinesh2k06"
+                      href={PROFILE.links.github}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -268,19 +263,22 @@ export default function Home() {
 
       <footer className="container footer">
         <div>
-          <a className="wordmark" href="#home">
+          <a className="wordmark" href={mode === "experience" ? "#home" : "#recruiter-overview"}>
             <span className="brand-icon" aria-hidden="true">
               D<span>.</span>
             </span>
-            <span>Dinesh S</span>
+            <span>{PROFILE.name}</span>
           </a>
           <span className="footer-copy">
             <span className="status-dot" aria-hidden="true" /> Open to AI/ML &amp; Full-Stack
             opportunities
           </span>
         </div>
-        <span>© {new Date().getFullYear()} Dinesh S</span>
-        <a href="#home" className="back-top">
+        <span>© {new Date().getFullYear()} {PROFILE.name}</span>
+        <a
+          href={mode === "experience" ? "#home" : "#recruiter-overview"}
+          className="back-top"
+        >
           Back to top <ArrowUp size={17} />
         </a>
       </footer>

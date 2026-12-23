@@ -2,11 +2,21 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { ArrowDown, ArrowRight, ArrowUpRight, Braces, Cpu, GraduationCap, Sparkles } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  Braces,
+  Briefcase,
+  Cpu,
+  GraduationCap,
+  Sparkles,
+} from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef, type PointerEvent } from "react";
 import { Github, Linkedin } from "./Icons";
 import { MagneticButton } from "./MotionPrimitives";
+import { usePortfolioMode } from "./PortfolioModeProvider";
+import { PROFILE } from "@/data/portfolio-profile";
 
 const NeuralCanvas = dynamic(() => import("./NeuralCanvas"), { ssr: false });
 
@@ -19,6 +29,7 @@ const easeOutExpo = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
   const reduced = useReducedMotion();
+  const { setMode } = usePortfolioMode();
   const heroRef = useRef<HTMLElement>(null);
   const portrait = useRef<HTMLDivElement>(null);
 
@@ -64,9 +75,9 @@ export default function Hero() {
     reduced
       ? {}
       : {
-          initial: { opacity: 0, y: 18 },
+          initial: { opacity: 0, y: 20 },
           animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.65, delay, ease: easeOutExpo },
+          transition: { duration: 0.7, delay, ease: easeOutExpo },
         };
 
   return (
@@ -103,37 +114,40 @@ export default function Hero() {
             <span className="status-dot" /> AI/ML &amp; FULL STACK DEVELOPER
           </motion.div>
 
-          <motion.h1 {...enter(0.1)}>
-            Hi, I’m <span className="name-gradient">Dinesh S.</span>
-            <br />
-            <span className="hero-secondary">
-              Building with
-              <br className="desktop-break" />{" "}
-              <span className="gradient-text">intelligence.</span>
-            </span>
-          </motion.h1>
+          <motion.div className="hero-display-stack" {...enter(0.09)}>
+            <span className="hero-oversized name-gradient">{PROFILE.monogram}</span>
+            <h1 className="hero-beyond">
+              {PROFILE.tagline}
+              <span className="hero-beyond-dot">.</span>
+            </h1>
+          </motion.div>
 
           <motion.p className="hero-description" {...enter(0.18)}>
-            I turn data, models and ideas into thoughtful software. Exploring machine learning,
-            full-stack systems and practical AI applications.
+            I’m <strong>{PROFILE.name}</strong> — turning data, models, and ideas into thoughtful
+            full-stack software. An interactive exhibition of machine learning prototypes, system
+            architecture, and creative engineering.
           </motion.p>
 
           <motion.div className="hero-actions" {...enter(0.25)}>
             <MagneticButton>
               <a className="button button-primary" href="#projects">
-                Explore my work <ArrowRight size={20} />
+                Explore exhibits <ArrowRight size={20} />
               </a>
             </MagneticButton>
             <MagneticButton strength={0.18}>
-              <a className="button button-secondary" href="#contact">
-                Get in touch <ArrowUpRight size={17} />
-              </a>
+              <button
+                type="button"
+                className="button button-secondary"
+                onClick={() => setMode("recruiter")}
+              >
+                <Briefcase size={17} /> Recruiter view
+              </button>
             </MagneticButton>
           </motion.div>
 
           <motion.div className="social-line" {...enter(0.32)}>
             <a
-              href="https://github.com/Dinesh2k06"
+              href={PROFILE.links.github}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
@@ -142,7 +156,7 @@ export default function Hero() {
               <span>GitHub</span>
             </a>
             <a
-              href="https://linkedin.com/in/dinesh--s"
+              href={PROFILE.links.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
@@ -150,11 +164,7 @@ export default function Hero() {
               <Linkedin size={19} />
               <span>LinkedIn</span>
             </a>
-            <a
-              href="https://leetcode.com/u/Dinesh__2006/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href={PROFILE.links.leetcode} target="_blank" rel="noopener noreferrer">
               <Braces size={19} />
               <span>LeetCode</span>
             </a>
@@ -224,7 +234,7 @@ export default function Hero() {
             <span className="scroll-circle">
               <ArrowDown size={17} />
             </span>{" "}
-            Scroll to explore
+            Enter the exhibition
           </a>
           <div className="hero-facts">
             <span>
@@ -232,10 +242,10 @@ export default function Hero() {
             </span>
             <span className="fact-divider" />
             <span>
-              <strong>8.34</strong> CGPA
+              <strong>{PROFILE.education.cgpa}</strong> CGPA
             </span>
             <span className="fact-divider" />
-            <span>5 selected projects</span>
+            <span>5 digital exhibits</span>
           </div>
         </motion.div>
       </div>

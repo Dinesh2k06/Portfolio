@@ -194,14 +194,14 @@ export default function Projects() {
       <div className="work-heading">
         <div>
           <p className="eyebrow section-label">
-            <span /> 01 / FEATURED WORK
+            <span /> 01 / DIGITAL EXHIBITS
           </p>
           <h2 className="section-title">
-            Ideas into <span className="gradient-text">impact.</span>
+            Project <span className="gradient-text">Universe.</span>
           </h2>
           <p className="section-lead">
-            Engineering case studies across machine learning, intelligent interfaces, and full-stack
-            systems. Visual previews are labeled as concepts until production screenshots are added.
+            Five engineering exhibits exploring machine learning, computer vision, and full-stack
+            interfaces. All visual previews are explicitly labeled as concepts.
           </p>
         </div>
         <div className="filters" aria-label="Filter projects">
@@ -247,8 +247,8 @@ export default function Projects() {
                 animate={{ opacity: 1 }}
                 exit={reduced ? undefined : { opacity: 0 }}
                 transition={{ duration: reduced ? 0 : 0.25 }}
-                className={`project-card accent-${project.accent} ${
-                  project.id === "bus" ? "featured-project" : ""
+                className={`project-card exhibit-card accent-${project.accent} ${
+                  project.id === "bus" && filter === "All projects" ? "exhibit-flagship" : "exhibit-standard"
                 }`}
                 onPointerMove={onCardMove}
                 onPointerLeave={onCardLeave}
@@ -267,6 +267,11 @@ export default function Projects() {
                   </div>
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
+                  {project.id === "bus" && filter === "All projects" && (
+                    <p className="exhibit-arch-note">
+                      <strong>Architecture:</strong> {project.architecture}
+                    </p>
+                  )}
                   <div className="tags">
                     {project.tech.map((tech) => (
                       <span key={tech}>{tech}</span>

@@ -56,14 +56,14 @@ export default function StatsDashboard() {
       <div className="section-heading activity-heading">
         <div>
           <p className="eyebrow section-label">
-            <span /> 05 / DEVELOPMENT ACTIVITY
+            <span /> 05 / LIVE TELEMETRY
           </p>
           <h2 className="section-title">
-            Always <span className="gradient-text">learning.</span>
+            Code &amp; <span className="gradient-text">momentum.</span>
           </h2>
           <p className="section-lead">
-            Public coding profiles and recent repositories, fetched from the existing stats
-            endpoint.
+            Live GitHub and LeetCode statistics from the server endpoint, paired with an
+            interactive CLI below.
           </p>
         </div>
         <button
